@@ -57,7 +57,6 @@ h3{font-size:.95rem;color:#38bdf8;margin:10px 0 6px;border-left:3px solid #38bdf
             <span>自動吐納：<b id="ui-qi-rate" style="color:#38bdf8">+4/秒</b></span><span id="ui-buff-text" style="color:#fbbf24"></span>
         </div>
         <div class="btn-row">
-            <button class="btn-blue" onclick="manualMeditate()">🧘 運功吐納</button>
             <button class="btn-gold" id="btn-break" onclick="attemptBreakthrough(false)" disabled>⚡ 衝擊瓶頸</button>
             <button class="btn-purple" id="btn-break-pill" onclick="attemptBreakthrough(true)" disabled>💊 丹藥破境</button>
             <button class="btn-green" onclick="saveGame(true)" style="margin-left:auto">💾 存檔</button>
@@ -451,7 +450,6 @@ function startCombat(enemyName,enemyPower,onWin,onLose){
         round++;
     },350);
 }
-function manualMeditate(){state.qi=Math.min(getRealmInfo().maxQi,state.qi+Math.max(10,Math.floor(getQiRate()*1.6)));updateUI();}
 function attemptBreakthrough(usePill){
     const r=getRealmInfo();if(state.qi<r.maxQi)return;
     let rate=getBreakRate();
