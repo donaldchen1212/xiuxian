@@ -546,9 +546,21 @@ function equipBagItem(uid){
     if(i===-1)return;
     const it=state.bag[i],old=state.equipped[it.slot];
     state.bag.splice(i,1);
-    if(old)state.bag.push(old);
+    if(old){
+        if(!old.uid)old.uid=Math.floor(Date.now()*1000+Math.random()*1000);
+        state.bag.push(old);
+    }
     state.equipped[it.slot]=it;
     addLog(`⚔️ 裝備了【${it.name}】！`,"log-good");
+    updateUI();
+}
+function sellBagItem(uid){
+    const i=state.bag.findIndex(x=>x.uid==uid);
+    if(i===-1)return;
+    const it=state.bag[i],val=Math.max(10,Math.floor((it.price||20)*0.5+(it.lv-1)*15));
+    state.bag.splice(i,1);
+    state.stones+=val;
+    addLog(`💰 販售【${it.name} (+${it.lv})】，獲得 ${fmt(val)} 靈石！`,"log-good");
     updateUI();
 }
 function unlockOrUpgradeSkill(id){
@@ -662,7 +674,7 @@ function updateUI(){
         const btn=document.getElementById(`btn-forge-${s}`);btn.disabled=!eq;btn.innerText=eq?`🔨 強化(${eq.lv*2}🔩)`:'無法強化';
     });
 
-    document.getElementById('bag-list').innerHTML=state.bag.length===0?'<div style="font-size:.78rem;color:#64748b">儲物袋空空如也...</div>':state.bag.map(i=>`<div class="list-item"><div class="item-info"><div class="item-title">${i.name} (+${i.lv})</div><div class="item-desc">戰力 +${fmt(getEquipStat(i))} | ${i.effDesc}</div></div><button class="btn-blue" style="padding:5px 10px" onclick="equipBagItem('${i.uid}')">裝備</button></div>`).join('');
+    document.getElementById('bag-list').innerHTML=state.bag.length===0?'<div style="font-size:.78rem;color:#64748b">儲物袋空空如也...</div>':state.bag.map(i=>{if(!i.uid)i.uid=Math.floor(Date.now()*1000+Math.random()*1000);const val=Math.max(10,Math.floor((i.price||20)*0.5+(i.lv-1)*15));return `<div class="list-item"><div class="item-info"><div class="item-title">${i.name} (+${i.lv})</div><div class="item-desc">戰力 +${fmt(getEquipStat(i))} | ${i.effDesc}</div></div><div style="display:flex;gap:4px"><button class="btn-blue" style="padding:5px 8px" onclick="equipBagItem('${i.uid}')">裝備</button><button class="btn-red" style="padding:5px 8px" onclick="sellBagItem('${i.uid}')">販售(${fmt(val)}💎)</button></div></div>`;}).join('');
 
     const flt=document.getElementById('shop-filter').value;
     document.getElementById('shop-list').innerHTML=equipCatalog.filter(e=>flt==='all'||e.slot===flt).map(e=>`<div class="list-item"><div class="item-info"><div class="item-title">${e.name}</div><div class="item-desc">基礎戰力 +${fmt(e.baseStat)} | ${e.effDesc}</div></div><button class="btn-gold" style="padding:5px 10px" onclick="buyEquip('${e.id}')">${fmt(e.price)}💎</button></div>`).join('');
