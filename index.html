@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>修仙錄</title>
+<link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Microsoft JhengHei",sans-serif}
 body{background:#0f172a;color:#e2e8f0;display:flex;justify-content:center;padding:10px}
@@ -693,6 +694,9 @@ setInterval(()=>{
     if(state.ticks%30===0)saveGame(false);
     updateUI();
 },1000);
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+}
 </script>
 </body>
 </html>
