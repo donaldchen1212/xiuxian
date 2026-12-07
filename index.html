@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;max-width:100vw;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:manipulation;background:#0f172a;color:#e2e8f0}
-body{padding:env(safe-area-inset-top,8px) 8px 115px 8px}
+html{width:100%;background:#0f172a;color:#e2e8f0}
+body{width:100%;max-width:100vw;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;background:#0f172a;color:#e2e8f0;padding:env(safe-area-inset-top,8px) 8px 115px 8px}
 .container{width:100%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:10px;align-items:start}
 .main-col{width:100%;min-width:0;display:flex;flex-direction:column;gap:8px}
 .side-col{position:sticky;top:8px}
@@ -21,7 +21,7 @@ body{padding:env(safe-area-inset-top,8px) 8px 115px 8px}
 .progress-fill{background:linear-gradient(90deg,#0284c7,#38bdf8);height:100%;width:0%;transition:width .25s}
 .progress-text{position:absolute;width:100%;text-align:center;top:1px;font-size:.75rem;font-weight:bold;text-shadow:1px 1px 2px #000}
 .btn-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-button{border:none;border-radius:8px;padding:8px 10px;font-weight:bold;cursor:pointer;color:#fff;transition:.12s;font-size:.8rem;min-height:36px;touch-action:manipulation}
+button{border:none;border-radius:8px;padding:8px 10px;font-weight:bold;cursor:pointer;color:#fff;transition:.12s;font-size:.8rem;min-height:36px}
 button:active:not(:disabled){transform:scale(0.96)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .btn-blue{background:#0284c7}.btn-gold{background:#d97706}.btn-green{background:#059669}
