@@ -96,6 +96,13 @@ h3{font-size:.95rem;color:#38bdf8;margin:10px 0 6px;border-left:3px solid #38bdf
                 <button class="btn-green" onclick="sellHerbs(50)">🌿 販售 50 靈草 (+<span id="ui-herb-price50">100</span>💎)</button>
                 <button class="btn-gold" onclick="sellHerbs('all')">💰 全部出售 (+<span id="ui-herb-priceAll">0</span>💎)</button>
             </div>
+            <h3>珍寶材料坊市（靈石直購）</h3>
+            <div class="btn-row" style="margin-bottom:10px">
+                <button class="btn-blue" onclick="buyMat('iron')">🔩 精鐵 ×1 (<span id="ui-buy-iron">80</span>💎)</button>
+                <button class="btn-purple" onclick="buyMat('pages')">📜 殘頁 ×1 (<span id="ui-buy-pages">150</span>💎)</button>
+                <button class="btn-pink" onclick="buyMat('love')">💕 定情信物 ×1 (<span id="ui-buy-love">120</span>💎)</button>
+                <button class="btn-gold" onclick="buyMat('pills')">💊 破境丹 ×1 (<span id="ui-buy-pills">200</span>💎)</button>
+            </div>
             <h3>本命裝備與鍛造</h3>
             <div class="list-item"><div class="item-info"><div class="item-title">🗡️ 武器：<span id="eq-weapon-name">木劍</span></div><div class="item-desc" id="eq-weapon-stat"></div></div><button class="btn-gold" id="btn-forge-weapon" onclick="forgeSlot('weapon')">強化</button></div>
             <div class="list-item"><div class="item-info"><div class="item-title">🛡️ 防具：<span id="eq-armor-name">粗布衣</span></div><div class="item-desc" id="eq-armor-stat"></div></div><button class="btn-gold" id="btn-forge-armor" onclick="forgeSlot('armor')">強化</button></div>
@@ -499,7 +506,17 @@ function sellHerbs(mode){
     addLog(`🌿 在坊市售出 ${fmt(amt)} 株靈草，換得 ${fmt(gain)} 💎靈石！`,"log-good");
     updateUI();
 }
-
+function getMatPrices(){
+    const m=Math.pow(1.35,state.majorIdx);
+    return{iron:Math.floor(80*m),pages:Math.floor(150*m),love:Math.floor(120*m),pills:Math.floor(200*m)};
+}
+function buyMat(type){
+    const p=getMatPrices()[type],names={iron:'🔩 精鐵',pages:'📜 功法殘頁',love:'💕 定情信物',pills:'💊 破境丹'};
+    if(state.stones<p)return addLog(`靈石不足（需 ${fmt(p)} 💎）！`,"log-bad");
+    state.stones-=p;state[type]++;
+    addLog(`🛍️ 花費 ${fmt(p)} 靈石，購得【${names[type]}】×1！`,"log-good");
+    updateUI();
+}
 function forgeSlot(s){const eq=state.equipped[s];if(!eq)return;const c=eq.lv*2;if(state.iron<c)return addLog(`精鐵不足（需${c}）！`,"log-bad");state.iron-=c;eq.lv++;addLog(`🔨 【${eq.name}】強化至 +${eq.lv}！`,"log-good");updateUI();}
 function buyEquip(id){const it=equipCatalog.find(e=>e.id===id);if(state.stones<it.price)return addLog("靈石不足！","log-bad");state.stones-=it.price;state.bag.push({...it,uid:Date.now()+Math.random(),lv:1});addLog(`🛍️ 購入【${it.name}】！`,"log-good");updateUI();}
 function sellBagItem(uid){
@@ -605,6 +622,11 @@ function updateUI(){
     document.getElementById('pet-list').innerHTML=petMeta.map(p=>{const lv=state.pets[p.id]||0,c=Math.floor(p.baseCost*Math.pow(1.55,lv));return `<div class="list-item"><div class="item-info"><div class="item-title">${p.name} <span class="badge-tag" style="background:#be185d">Lv.${lv}</span></div><div class="item-desc">${p.desc}</div></div><button class="btn-purple" style="padding:5px 10px" onclick="trainPet('${p.id}')">餵養(${fmt(c)}🌿)</button></div>`;}).join('');
 
     document.getElementById('ui-danxia-hint').innerText=state.sect==='danxia'?'🔥 丹霞聖地特權：破境丹消耗減半（12🌿）！':'';
+        const mp=getMatPrices();
+    document.getElementById('ui-buy-iron').innerText=fmt(mp.iron);
+    document.getElementById('ui-buy-pages').innerText=fmt(mp.pages);
+    document.getElementById('ui-buy-love').innerText=fmt(mp.love);
+    document.getElementById('ui-buy-pills').innerText=fmt(mp.pills);
     document.getElementById('ui-herb-price50').innerText=fmt(50*getHerbUnitPrice());
     document.getElementById('ui-herb-priceAll').innerText=fmt(state.herbs*getHerbUnitPrice());
     document.getElementById('ui-break-pill-cost').innerText=state.sect==='danxia'?'12':'25';
