@@ -230,9 +230,14 @@
   </div>
 </div>
 <script>
-window.onerror = function(msg, src, line, col) {
-  document.getElementById("load-status").innerHTML =
-    `<b style="color:#f87171;">抓到第 ${line} 行語法錯誤：</b><br>${msg}`;
+window.onerror = function(msg, src, line) {
+  fetch("./index.html?t=" + Date.now()).then(r => r.text()).then(txt => {
+    const arr = txt.split("\n");
+    const snip = arr.slice(Math.max(0, line - 4), line + 2)
+      .map((l, idx) => `${line - 3 + idx}: ${l.replace(/</g, "&lt;")}`).join("<br>");
+    document.getElementById("load-status").innerHTML =
+      `<b style="color:#f87171;">第 ${line} 行錯誤（${msg}）：</b><br><div style="text-align:left;font-size:0.75rem;margin-top:6px;background:#000;padding:6px;">${snip}</div>`;
+  });
 };
 </script>
 <script>
