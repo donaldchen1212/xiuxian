@@ -405,14 +405,15 @@ function buildGameDataFromCSV() {
     dailyMax: 3 + idx, armyMult: 1 + idx * 0.45, desc: r["任務/俸祿/稅收分紅"]
   }));
   DB.sectTasks = (RAW["09_sects.csv"] || []).filter(r => r["模組類型"] === "宗門任務").map(r => {
-    const rw = (r["晉升考核守關戰力/光環倍率"] || "").match(/\d+/g) || Array.of(10, 10);
-    return { id: r["項目ID"], name: r["項目名稱"], r: num(r["解鎖境界ID"]), lim: num(r["晉升條件與扣除貢獻"]) || 1, c: parseInt(rw[0]), s: parseInt(rw[1]), tag: r["任務/俸祿/稅收分紅"] };
+    const rw = (r["晉升考核守關戰力/光環倍率"] || "").match(/\d+/g);
+    const cVal = rw && rw[0] ? parseInt(rw[0]) : 10;
+    const sVal = rw && rw[1] ? parseInt(rw[1]) : 10;
+    return { id: r["項目ID"], name: r["項目名稱"], r: num(r["解鎖境界ID"]), lim: num(r["晉升條件與扣除貢獻"]) || 1, c: cVal, s: sVal, tag: r["任務/俸祿/稅收分紅"] };
   });
   DB.tourneys = (RAW["09_sects.csv"] || []).filter(r => r["模組類型"] === "宗門大比").map(r => ({
     id: r["項目ID"], name: r["項目名稱"], r: num(r["解鎖境界ID"]), cd: num(r["晉升條件與扣除貢獻"]) || 14400,
     pow: num((r["晉升考核守關戰力/光環倍率"] || "").split("決賽戰力")[1]) || 600, aura: pct(r["任務/俸祿/稅收分紅"]) || 0.05, desc: r["任務/俸祿/稅收分紅"]
   }));
-}
 function buildExtraCSV() {
   DB.cities = (RAW["10_city_war.csv"] || []).map(r => {
     const recM = (r["稅收與募兵加成(每2小時)"] || "").match(/募兵\+?(\d+)/);
