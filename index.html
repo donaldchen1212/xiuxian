@@ -230,6 +230,10 @@
   </div>
 </div>
 <script>
+  window.onerror = function(msg, src, line, col) {
+  const el = document.getElementById("load-status");
+  if (el) el.innerHTML = `<span style="color:#f87171;">程式語法或執行錯誤（第 ${line} 行）：<br>${msg}</span>`;
+};
 const CSV_FILES = [
   "01_realms_config.csv","02_breakthrough_rules.csv","03_equipment.csv","04_skills.csv",
   "05_home_buildings.csv","06_farm_and_alchemy.csv","07_pets.csv","08_partners.csv",
