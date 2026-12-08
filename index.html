@@ -327,7 +327,7 @@ function buildGameDataFromCSV() {
     r: num(r["解鎖境界ID"]), pow: num(r["基礎戰力"]), price: num(r["購買靈石價格"])
   }));
   DB.skills = (RAW["04_skills.csv"] || []).map(r => {
-    const nums = (r["初始數值 / 每級增幅 / 滿級永久共鳴"] || "").match(/-?\d+(\.\d+)?/g) ||;
+    const nums = (r["初始數值 / 每級增幅 / 滿級永久共鳴"] || "").match(/-?\d+(\.\d+)?/g) || [1, 0.1, 0];
     return {
       id: r["功法ID"], name: r["功法名稱"], type: r["功法類型"].includes("主") ? "active" : "passive",
       eff: mapEff(r["效果屬性"]), r: num(r["解鎖境界ID"]), req: r["前置功法條件"],
@@ -337,7 +337,7 @@ function buildGameDataFromCSV() {
     };
   });
   DB.buildings = (RAW["05_home_buildings.csv"] || []).map(r => {
-    const nums = (r["基礎產出 / 每級增幅"] || "").match(/-?\d+(\.\d+)?/g) || [1,0.5];
+    const nums = (r["基礎產出 / 每級增幅"] || "").match(/-?\d+(\.\d+)?/g) || [1, 0.5];
     const isPct = (r["基礎產出 / 每級增幅"] || "").includes("%");
     return {
       id: r["建築ID"], name: r["建築名稱"], r: num(r["解鎖境界ID"]), perR: num(r["每境界上限"]), max: num(r["總等級上限"]),
@@ -356,9 +356,9 @@ function buildGameDataFromCSV() {
     sec: num(r["成熟/煉製秒數"]), rate: pct(r["基礎產出/成功機率"]) || 0.7,
     eff: mapEff(r["特殊材料/丹藥效果"]), val: num(r["特殊材料/丹藥效果"]), desc: r["特殊材料/丹藥效果"] + "｜" + r["規則與限制說明"]
   }));
-  DB.pets = (RAW["07_pets.csv"] || []).map(r => {
-    const pN = (r["常駐被動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || [1,0.1];
-    const aN = (r["出戰主動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || [3,0.2];
+    DB.pets = (RAW["07_pets.csv"] || []).map(r => {
+    const pN = (r["常駐被動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || [1, 0.1];
+    const aN = (r["出戰主動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || [3, 0.2];
     return {
       id: r["靈寵ID"], name: r["靈寵名稱"], tier: r["品階"], r: num(r["解鎖境界ID"]), cost: num(r["馴服靈石價格"]),
       perR: num(r["每境界等級上限"]), max: num(r["總等級上限"]),
@@ -369,7 +369,7 @@ function buildGameDataFromCSV() {
     };
   });
   DB.partners = (RAW["08_partners.csv"] || []).map(r => {
-    const gN = (r["常駐被動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || [1,0.1];
+    const gN = (r["常駐被動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || [1, 0.1];
     return {
       id: r["道侶ID"], name: r["道侶名號"], title: r["身分背景"], r: num(r["解鎖境界ID"]), cost: num(r["結緣靈石消耗"]),
       gift: r["喜愛禮物偏好"], eff: mapEff(r["常駐被動光環(初始/每級)"]), b: parseFloat(gN[0])/100, inc: parseFloat(gN[1])/100,
@@ -409,7 +409,7 @@ function buildExtraCSV() {
   });
   DB.adventures = (RAW["11_adventures.csv"] || []).map(r => {
     const ep = (r["單隻野怪戰力範圍"] || "").match(/\d+/g) ||;
-    const sp = (r["多元機率戰利品池(每次隨機抽取)"] || "").match(/(\d+)至(\d+)靈石/) ||;
+    const sp = (r["多元機率戰利品池(每次隨機抽取)"] || "").match(/(\d+)至(\d+)靈石/) || ["0", "20", "40"];
     const en = (r["遭遇敵人數(一打多範圍)"] || "").match(/\d+/g) ||;
     return {
       id: r["秘境ID"], name: r["秘境名稱"], r: num(r["適用境界ID"]), recPow: num(r["推薦戰力"]),
