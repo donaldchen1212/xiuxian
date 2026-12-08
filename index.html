@@ -78,16 +78,18 @@
     max-width: 740px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 18px;
   }
   #map-wrap {
-    position: relative; width: 100%; height: 540px;
+    position: relative; width: 100%; height: 480px; overflow: auto; -webkit-overflow-scrolling: touch;
     background: radial-gradient(circle at center, #161f29 0%, #0d1218 100%);
-    border: 1px solid var(--gold); border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--gold); border-radius: 8px;
   }
+  #map-canvas { position: relative; width: 1050px; height: 720px; }
   .map-node {
-    position: absolute; transform: translate(-50%, -50%); padding: 3px 6px; font-size: 0.72rem;
+    position: absolute; transform: translate(-50%, -50%); padding: 4px 7px; font-size: 0.76rem;
     border-radius: 4px; cursor: pointer; white-space: nowrap; border: 1px solid #555; background: #1e2631; z-index: 2;
   }
   .map-node.mine { border-color: var(--gold-light); background: #3b2f10; color: var(--gold-light); font-weight: bold; }
   .map-node.enemy { border-color: var(--red); background: #381818; color: #fca5a5; }
+  .map-node.selected { box-shadow: 0 0 10px 2px var(--blue); border-color: var(--blue); z-index: 5; }
   .row-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed var(--border); gap: 8px; }
 </style>
 </head>
@@ -182,9 +184,16 @@
   <!-- 7. 江湖版圖頁 -->
   <section id="page-map" class="tab-page">
     <div class="card">
-      <h3>江湖勢力版圖(53據點全連通・軍團兵力攻防・超5城觸發諸派聯合圍剿)</h3>
-      <div id="map-status" style="margin-bottom:8px;font-size:0.88rem;"></div>
-      <div id="map-wrap"><svg id="map-lines" style="position:absolute;inset:0;width:100%;height:100%;"></svg><div id="map-nodes"></div></div>
+      <h3>江湖勢力版圖(53據點全連通・可手指滑動地圖・超5城觸發諸派圍剿)</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div id="map-status" style="font-size:0.86rem;"></div>
+        <div style="display:flex;gap:4px;">
+          <button class="btn" onclick="setMapZoom(1)">標準(1.0x)</button>
+          <button class="btn" onclick="setMapZoom(1.35)">放大(1.35x)</button>
+          <button class="btn" onclick="setMapZoom(1.7)">特寫(1.7x)</button>
+        </div>
+      </div>
+      <div id="map-wrap"><div id="map-canvas"><svg id="map-lines" style="position:absolute;inset:0;width:100%;height:100%;"></svg><div id="map-nodes"></div></div></div>
       <div id="city-detail" style="margin-top:10px;"></div>
     </div>
   </section>
@@ -1018,7 +1027,12 @@ function runTourney(id) {
   const cWin = Math.floor(t.c * mult), sWin = Math.floor(t.s * mult);
   G.contrib += cWin; G.stone += sWin; addLog(`連勝 ${rounds} 輪奪得【${t.name}】總冠軍！獲貢獻+${fmt(cWin)}、靈石+${fmt(sWin)}！`); renderSectPage();
 }
-let selCityId = "city_01";
+let selCityId = "city_01", mapZoom = 1;
+function setMapZoom(z) {
+  mapZoom = z;
+  const cv = document.getElementById("map-canvas");
+  if (cv) { cv.style.width = Math.round(1050 * z) + "px"; cv.style.height = Math.round(720 * z) + "px"; }
+}
 function calcArmyPower(sectId) {
   if (!sectId) return 0;
   const sc = DB.sects.find(s => s.id === sectId), pop = G.sectPop[sectId] || (sc ? sc.pop : 250);
@@ -1044,7 +1058,7 @@ function renderMapPage() {
   });
   document.getElementById("map-lines").innerHTML = linesSvg;
   document.getElementById("map-nodes").innerHTML = DB.cities.map(c => {
-    const ow = G.cityOwner[c.id], cls = ow ? (ow === G.sect ? "mine" : "enemy") : "";
+    const ow = G.cityOwner[c.id], cls = (ow ? (ow === G.sect ? "mine" : "enemy") : "") + (c.id === selCityId ? " selected" : "");
     const scName = ow ? (DB.sects.find(s => s.id === ow)?.name.slice(0,2) || "") : "";
     return `<div class="map-node ${cls}" style="left:${c.x}%;top:${c.y}%;" onclick="selCityId='${c.id}';renderMapPage();">${c.name}${scName?`[${scName}]`:""}</div>`;
   }).join("");
