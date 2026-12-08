@@ -356,9 +356,10 @@ function buildGameDataFromCSV() {
     sec: num(r["成熟/煉製秒數"]), rate: pct(r["基礎產出/成功機率"]) || 0.7,
     eff: mapEff(r["特殊材料/丹藥效果"]), val: num(r["特殊材料/丹藥效果"]), desc: r["特殊材料/丹藥效果"] + "｜" + r["規則與限制說明"]
   }));
-    DB.pets = (RAW["07_pets.csv"] || []).map(r => {
-    const pN = (r["常駐被動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || [1, 0.1];
-    const aN = (r["出戰主動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || [3, 0.2];
+  DB.pets = (RAW["07_pets.csv"] || []).map(r => {
+      DB.pets = (RAW["07_pets.csv"] || []).map(r => {
+    const pN = (r["常駐被動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || Array.of(1, 0.1);
+    const aN = (r["出戰主動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || Array.of(3, 0.2);
     return {
       id: r["靈寵ID"], name: r["靈寵名稱"], tier: r["品階"], r: num(r["解鎖境界ID"]), cost: num(r["馴服靈石價格"]),
       perR: num(r["每境界等級上限"]), max: num(r["總等級上限"]),
@@ -369,7 +370,7 @@ function buildGameDataFromCSV() {
     };
   });
   DB.partners = (RAW["08_partners.csv"] || []).map(r => {
-    const gN = (r["常駐被動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || [1, 0.1];
+    const gN = (r["常駐被動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g) || Array.of(1, 0.1);
     return {
       id: r["道侶ID"], name: r["道侶名號"], title: r["身分背景"], r: num(r["解鎖境界ID"]), cost: num(r["結緣靈石消耗"]),
       gift: r["喜愛禮物偏好"], eff: mapEff(r["常駐被動光環(初始/每級)"]), b: parseFloat(gN[0])/100, inc: parseFloat(gN[1])/100,
@@ -387,7 +388,7 @@ function buildGameDataFromCSV() {
     dailyMax: 3 + idx, armyMult: 1 + idx * 0.45, desc: r["任務/俸祿/稅收分紅"]
   }));
   DB.sectTasks = (RAW["09_sects.csv"] || []).filter(r => r["模組類型"] === "宗門任務").map(r => {
-    const rw = (r["晉升考核守關戰力/光環倍率"] || "").match(/\d+/g) ||;
+    const rw = (r["晉升考核守關戰力/光環倍率"] || "").match(/\d+/g) || Array.of(10, 10);
     return { id: r["項目ID"], name: r["項目名稱"], r: num(r["解鎖境界ID"]), lim: num(r["晉升條件與扣除貢獻"]) || 1, c: parseInt(rw[0]), s: parseInt(rw[1]), tag: r["任務/俸祿/稅收分紅"] };
   });
   DB.tourneys = (RAW["09_sects.csv"] || []).filter(r => r["模組類型"] === "宗門大比").map(r => ({
@@ -408,19 +409,19 @@ function buildExtraCSV() {
     };
   });
   DB.adventures = (RAW["11_adventures.csv"] || []).map(r => {
-    const ep = (r["單隻野怪戰力範圍"] || "").match(/\d+/g) ||;
-    const sp = (r["多元機率戰利品池(每次隨機抽取)"] || "").match(/(\d+)至(\d+)靈石/) || ["0", "20", "40"];
-    const en = (r["遭遇敵人數(一打多範圍)"] || "").match(/\d+/g) ||;
+    const ep = (r["單隻野怪戰力範圍"] || "").match(/\d+/g) || Array.of(10, 20);
+    const sp = (r["多元機率戰利品池(每次隨機抽取)"] || "").match(/(\d+)至(\d+)靈石/) || Array.of("0", "20", "40");
+    const en = (r["遭遇敵人數(一打多範圍)"] || "").match(/\d+/g) || Array.of(1, 2);
     return {
       id: r["秘境ID"], name: r["秘境名稱"], r: num(r["適用境界ID"]), recPow: num(r["推薦戰力"]),
       cd: num(r["探索冷卻(秒)"]), cost: num(r["準備盤纏(消耗靈石)"]), ambush: pct(r["基礎遇怪率(動態浮動)"]) || 0.4,
-      minE: parseInt(en[0]), maxE: parseInt(en[1] || en[0]), ePow: [parseInt(ep[0]), parseInt(ep[1] || ep[0])],
-      s: [parseInt(sp[1]), parseInt(sp[2])], poolDesc: r["多元機率戰利品池(每次隨機抽取)"]
+      minE: parseInt(en[0]), maxE: parseInt(en[1] || en[0]), ePow: Array.of(parseInt(ep[0]), parseInt(ep[1] || ep[0])),
+      s: Array.of(parseInt(sp[1]), parseInt(sp[2])), poolDesc: r["多元機率戰利品池(每次隨機抽取)"]
     };
   });
   DB.towers = (RAW["12_demon_tower_and_dungeons.csv"] || []).filter(r => r["模組類型"] === "鎮妖塔").map(r => {
-    const p = (r["單體守塔戰力範圍"] || "").match(/\d+/g) ||;
-    const sw = (r["每日一鍵掃蕩獎勵(現實每日1次)"] || "").match(/\d+/g) ||;
+    const p = (r["單體守塔戰力範圍"] || "").match(/\d+/g) || Array.of(30, 210);
+    const sw = (r["每日一鍵掃蕩獎勵(現實每日1次)"] || "").match(/\d+/g) || Array.of(400, 2);
     return { r: num(r["適用境界ID"]), name: r["項目名稱"], minP: parseInt(p[0]), maxP: parseInt(p[1]), f5: r["逢五層一對多妖群(第5/15...95層)"], f10: r["逢十王關陣容(妖王首領+護衛小兵)"], sweepS: parseInt(sw[0]), sweepF: parseInt(sw[1] || 2) };
   });
   DB.dungeons = (RAW["12_demon_tower_and_dungeons.csv"] || []).filter(r => r["模組類型"] === "古修地宮").map(r => ({
