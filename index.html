@@ -230,6 +230,12 @@
   </div>
 </div>
 <script>
+window.onerror = function(msg, src, line, col) {
+  document.getElementById("load-status").innerHTML =
+    `<b style="color:#f87171;">抓到第 ${line} 行語法錯誤：</b><br>${msg}`;
+};
+</script>
+<script>
   window.onerror = function(msg, src, line, col) {
   const el = document.getElementById("load-status");
   if (el) el.innerHTML = `<span style="color:#f87171;">程式語法或執行錯誤（第 ${line} 行）：<br>${msg}</span>`;
