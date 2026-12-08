@@ -414,6 +414,7 @@ function buildGameDataFromCSV() {
     id: r["項目ID"], name: r["項目名稱"], r: num(r["解鎖境界ID"]), cd: num(r["晉升條件與扣除貢獻"]) || 14400,
     pow: num((r["晉升考核守關戰力/光環倍率"] || "").split("決賽戰力")[1]) || 600, aura: pct(r["任務/俸祿/稅收分紅"]) || 0.05, desc: r["任務/俸祿/稅收分紅"]
   }));
+}
 function buildExtraCSV() {
   DB.cities = (RAW["10_city_war.csv"] || []).map(r => {
     const recM = (r["稅收與募兵加成(每2小時)"] || "").match(/募兵\+?(\d+)/);
