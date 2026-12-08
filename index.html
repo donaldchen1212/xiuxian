@@ -318,187 +318,140 @@ function mapEff(str) {
   if (str.includes("全戰力") || str.includes("全屬性")) return "allStat";
   return "none";
 }
+function col(row, keysStr, idx) {
+  if (!row) return "";
+  for (const k of keysStr.split("|")) {
+    const found = Object.keys(row).find(h => h.includes(k));
+    if (found !== undefined && row[found] !== "") return row[found];
+  }
+  const vals = Object.values(row);
+  return vals[idx] !== undefined ? vals[idx] : "";
+}
 function buildGameDataFromCSV() {
   const btMap = {};
-  (RAW["02_breakthrough_rules.csv"] || []).forEach(r => {
-    btMap[num(r["境界ID"])] = pct(r["一層至九層基礎成功率"]) || 0.8;
-  });
+  (RAW["02_breakthrough_rules.csv"] || []).forEach(r => { btMap[num(col(r, "境界ID", 0))] = pct(col(r, "基礎成功率|成功率", 2)) || 0.8; });
   DB.realms = (RAW["01_realms_config.csv"] || []).map(r => {
-    const id = num(r["境界ID"]);
+    const id = num(col(r, "境界ID", 0));
     return {
-      id: id, name: r["境界名稱"], baseQi: num(r["一層基礎靈氣需求"]),
-      qiMult: num(r["層數靈氣遞增倍率"]) || 1.18, age: num(r["境界基礎壽元上限(歲)"]),
-      basePow: num(r["一層基礎戰力"]), peakMult: num(r["層數戰力遞增倍率"]) || 1.25,
-      btRate: btMap[id] || 0.5
+      id, name: col(r, "境界名稱", 1) || "練氣", baseQi: num(col(r, "基礎靈氣|靈氣需求", 2)) || 4000,
+      qiMult: num(col(r, "靈氣遞增|靈氣倍率", 3)) || 1.18, age: num(col(r, "壽元", 6)) || 180,
+      basePow: num(col(r, "基礎戰力", 4)) || 25, peakMult: num(col(r, "戰力遞增|戰力倍率", 5)) || 1.25, btRate: btMap[id] || 0.5
     };
   });
-  DB.roots = (RAW["15_origins.csv"] || []).filter(r => r["模組類型"] === "靈根資質").map(r => ({
-    id: r["項目ID"], name: r["項目名稱"], w: num(r["出現機率/選擇方式"]) || 1,
-    qi: pct(r["修煉吐納效率修正"]), eff: mapEff(r["專屬被動加成"]),
-    val: pct(r["專屬被動加成"]), desc: r["專屬被動加成"]
+  DB.roots = (RAW["15_origins.csv"] || []).filter(r => col(r, "模組類型", 0).includes("靈根")).map(r => ({
+    id: col(r, "項目ID", 1), name: col(r, "項目名稱", 2), w: num(col(r, "出現機率|選擇方式", 3)) || 1,
+    qi: pct(col(r, "吐納效率", 4)), eff: mapEff(col(r, "專屬被動|被動加成", 6)), val: pct(col(r, "專屬被動|被動加成", 6)), desc: col(r, "專屬被動|被動加成", 6)
   }));
-  DB.origins = (RAW["15_origins.csv"] || []).filter(r => r["模組類型"] === "江湖出身").map(r => ({
-    id: r["項目ID"], name: r["項目名稱"], raw: r["開局自帶物資"],
-    eff: mapEff(r["專屬被動加成"]), val: pct(r["專屬被動加成"]),
-    desc: r["開局自帶物資"] + "｜" + r["專屬被動加成"]
+  DB.origins = (RAW["15_origins.csv"] || []).filter(r => col(r, "模組類型", 0).includes("出身")).map(r => ({
+    id: col(r, "項目ID", 1), name: col(r, "項目名稱", 2), raw: col(r, "開局自帶", 5),
+    eff: mapEff(col(r, "專屬被動|被動加成", 6)), val: pct(col(r, "專屬被動|被動加成", 6)), desc: col(r, "開局自帶", 5) + "｜" + col(r, "專屬被動|被動加成", 6)
   }));
   DB.equipments = (RAW["03_equipment.csv"] || []).map(r => ({
-    id: r["裝備ID"], name: r["裝備名稱"],
-    slot: (r["部位"] || "").includes("武") ? "weapon" : ((r["部位"] || "").includes("防") ? "armor" : "relic"),
-    eff: mapEff(r["流派與核心被動"]), val: pct(r["流派與核心被動"]),
-    r: num(r["解鎖境界ID"]), pow: num(r["基礎戰力"]), price: num(r["購買靈石價格"])
+    id: col(r, "裝備ID", 0), name: col(r, "裝備名稱", 1),
+    slot: col(r, "部位", 2).includes("武") ? "weapon" : (col(r, "部位", 2).includes("防") ? "armor" : "relic"),
+    eff: mapEff(col(r, "流派|被動", 4)), val: pct(col(r, "流派|被動", 4)),
+    r: num(col(r, "解鎖境界", 3)), pow: num(col(r, "基礎戰力", 5)), price: num(col(r, "購買靈石|價格", 6))
   }));
   DB.skills = (RAW["04_skills.csv"] || []).map(r => {
-    const nums = (r["初始數值 / 每級增幅 / 滿級永久共鳴"] || "").match(/-?\d+(\.\d+)?/g);
-    const n0 = nums && nums[0] ? parseFloat(nums[0]) : 1;
-    const n1 = nums && nums[1] ? parseFloat(nums[1]) : 0.1;
-    const n2 = nums && nums[2] ? parseFloat(nums[2]) : 0;
+    const nums = col(r, "初始數值|增幅|共鳴", 7).match(/-?\d+(\.\d+)?/g);
     return {
-      id: r["功法ID"], name: r["功法名稱"], type: (r["功法類型"] || "").includes("主") ? "active" : "passive",
-      eff: mapEff(r["效果屬性"]), r: num(r["解鎖境界ID"]), req: r["前置功法條件"],
-      perR: num(r["每境界可升層數"]), max: num(r["滿級總上限"]),
-      b: n0 / 100, inc: n1 / 100, res: n2 / 100,
-      cost: num(r["1級基礎靈石消耗"]), mult: num(r["每級靈石遞增倍率"]) || 1.4
+      id: col(r, "功法ID", 0), name: col(r, "功法名稱", 1), type: col(r, "功法類型", 2).includes("主") ? "active" : "passive",
+      eff: mapEff(col(r, "效果屬性", 3)), r: num(col(r, "解鎖境界", 4)), req: col(r, "前置", 5),
+      perR: num(col(r, "每境界", 6)) || 5, max: num(col(r, "滿級", 7)) || 50,
+      b: (nums && nums[0] ? parseFloat(nums[0]) : 5) / 100, inc: (nums && nums[1] ? parseFloat(nums[1]) : 0.5) / 100,
+      res: (nums && nums[2] ? parseFloat(nums[2]) : 10) / 100, cost: num(col(r, "基礎靈石|消耗", 8)) || 300, mult: num(col(r, "遞增倍率", 9)) || 1.4
     };
   });
   DB.buildings = (RAW["05_home_buildings.csv"] || []).map(r => {
-    const nums = (r["基礎產出 / 每級增幅"] || "").match(/-?\d+(\.\d+)?/g);
-    const isPct = (r["基礎產出 / 每級增幅"] || "").includes("%");
-    const b0 = nums && nums[0] ? parseFloat(nums[0]) : 1;
-    const b1 = nums && nums[1] ? parseFloat(nums[1]) : 0.5;
+    const nums = col(r, "基礎產出|增幅", 4).match(/-?\d+(\.\d+)?/g), isPct = col(r, "基礎產出|增幅", 4).includes("%");
     return {
-      id: r["建築ID"], name: r["建築名稱"], r: num(r["解鎖境界ID"]),
-      perR: num(r["每境界上限"]), max: num(r["總等級上限"]),
-      b: isPct ? b0 / 100 : b0, inc: isPct ? b1 / 100 : b1,
-      cost: num(r["1級靈石消耗"]), mult: num(r["升級遞增倍率"]) || 1.45,
-      desc: r["功能與瓶頸規則說明"]
+      id: col(r, "建築ID", 0), name: col(r, "建築名稱", 1), r: num(col(r, "解鎖境界", 2)), perR: num(col(r, "每境界", 3)) || 5, max: num(col(r, "總等級", 4)) || 50,
+      b: (nums && nums[0] ? parseFloat(nums[0]) : 1) / (isPct ? 100 : 1), inc: (nums && nums[1] ? parseFloat(nums[1]) : 0.5) / (isPct ? 100 : 1),
+      cost: num(col(r, "1級靈石|靈石消耗", 5)) || 120, mult: num(col(r, "遞增倍率", 6)) || 1.45, desc: col(r, "功能|說明", 7)
     };
   });
-  DB.seeds = (RAW["06_farm_and_alchemy.csv"] || []).filter(r => r["模組類型"] === "靈田種子").map(r => ({
-    id: r["項目ID"], name: r["項目名稱"], r: num(r["解鎖境界ID"]),
-    cost: num(r["購買/煉製靈石消耗"]), sec: num(r["成熟/煉製秒數"]),
-    herb: num(r["基礎產出/成功機率"]), mat: r["特殊材料/丹藥效果"], desc: r["規則與限制說明"]
+  DB.seeds = (RAW["06_farm_and_alchemy.csv"] || []).filter(r => col(r, "模組類型", 0).includes("種子")).map(r => ({
+    id: col(r, "項目ID", 1), name: col(r, "項目名稱", 2), r: num(col(r, "解鎖境界", 3)), cost: num(col(r, "靈石消耗", 5)),
+    sec: num(col(r, "秒數", 6)) || 60, herb: num(col(r, "基礎產出|成功機率", 7)) || 15, mat: col(r, "特殊材料|丹藥效果", 8), desc: col(r, "規則|說明", 9)
   }));
-  DB.pills = (RAW["06_farm_and_alchemy.csv"] || []).filter(r => r["模組類型"] === "地火丹方").map(r => ({
-    id: r["項目ID"], name: r["項目名稱"], r: num(r["解鎖境界ID"]), bldLv: num(r["前置條件"]),
-    herb: num(r["消耗基礎靈草"]), matRaw: r["消耗特殊材料"], stone: num(r["購買/煉製靈石消耗"]),
-    sec: num(r["成熟/煉製秒數"]), rate: pct(r["基礎產出/成功機率"]) || 0.7,
-    eff: mapEff(r["特殊材料/丹藥效果"]), val: num(r["特殊材料/丹藥效果"]),
-    desc: r["特殊材料/丹藥效果"] + "｜" + r["規則與限制說明"]
+  DB.pills = (RAW["06_farm_and_alchemy.csv"] || []).filter(r => col(r, "模組類型", 0).includes("丹方")).map(r => ({
+    id: col(r, "項目ID", 1), name: col(r, "項目名稱", 2), r: num(col(r, "解鎖境界", 3)), bldLv: num(col(r, "前置", 4)),
+    herb: num(col(r, "基礎靈草", 5)), matRaw: col(r, "消耗特殊材料", 6), stone: num(col(r, "靈石消耗", 7)),
+    sec: num(col(r, "秒數", 8)) || 30, rate: pct(col(r, "成功機率", 9)) || 0.7, eff: mapEff(col(r, "丹藥效果", 10)), val: num(col(r, "丹藥效果", 10)), desc: col(r, "丹藥效果", 10)
   }));
   DB.pets = (RAW["07_pets.csv"] || []).map(r => {
-    const pN = (r["常駐被動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g);
-    const aN = (r["出戰主動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g);
+    const pN = col(r, "常駐被動", 5).match(/-?\d+(\.\d+)?/g), aN = col(r, "出戰主動", 8).match(/-?\d+(\.\d+)?/g);
     return {
-      id: r["靈寵ID"], name: r["靈寵名稱"], tier: r["品階"], r: num(r["解鎖境界ID"]),
-      cost: num(r["馴服靈石價格"]), perR: num(r["每境界等級上限"]), max: num(r["總等級上限"]),
-      pEff: mapEff(r["常駐被動光環(初始/每級)"]),
-      pb: (pN && pN[0] ? parseFloat(pN[0]) : 1) / 100,
-      pInc: (pN && pN[1] ? parseFloat(pN[1]) : 0.1) / 100,
-      pow: num(r["1級出戰基礎戰力"]), powM: num(r["戰力每級成長倍率"]) || 1.25,
-      aEff: mapEff(r["出戰主動光環(初始/每級)"]),
-      ab: (aN && aN[0] ? parseFloat(aN[0]) : 3) / 100,
-      aInc: (aN && aN[1] ? parseFloat(aN[1]) : 0.2) / 100,
-      feed: num(r["1級餵養靈石"]), fMult: num(r["餵養遞增倍率"]) || 1.4
+      id: col(r, "靈寵ID", 0), name: col(r, "靈寵名稱", 1), tier: col(r, "品階", 2), r: num(col(r, "解鎖境界", 3)), cost: num(col(r, "馴服靈石|價格", 4)),
+      perR: num(col(r, "每境界", 5)) || 4, max: num(col(r, "總等級", 6)) || 40, pEff: mapEff(col(r, "常駐被動", 5)),
+      pb: (pN && pN[0] ? parseFloat(pN[0]) : 1) / 100, pInc: (pN && pN[1] ? parseFloat(pN[1]) : 0.1) / 100,
+      pow: num(col(r, "出戰基礎戰力|基礎戰力", 7)) || 5, powM: num(col(r, "成長倍率", 8)) || 1.25, aEff: mapEff(col(r, "出戰主動", 8)),
+      ab: (aN && aN[0] ? parseFloat(aN[0]) : 3) / 100, aInc: (aN && aN[1] ? parseFloat(aN[1]) : 0.2) / 100,
+      feed: num(col(r, "餵養靈石", 9)) || 60, fMult: num(col(r, "餵養遞增", 10)) || 1.4
     };
   });
   DB.partners = (RAW["08_partners.csv"] || []).map(r => {
-    const gN = (r["常駐被動光環(初始/每級)"] || "").match(/-?\d+(\.\d+)?/g);
+    const gN = col(r, "常駐被動", 5).match(/-?\d+(\.\d+)?/g);
     return {
-      id: r["道侶ID"], name: r["道侶名號"], title: r["身分背景"], r: num(r["解鎖境界ID"]),
-      cost: num(r["結緣靈石消耗"]), gift: r["喜愛禮物偏好"],
-      eff: mapEff(r["常駐被動光環(初始/每級)"]),
-      b: (gN && gN[0] ? parseFloat(gN[0]) : 1) / 100,
-      inc: (gN && gN[1] ? parseFloat(gN[1]) : 0.1) / 100,
-      dualB: pct(r["本命雙修核心加成"]) || 0.3, dur: num(r["雙修增益持續(秒)"]) || 120,
-      cd: num(r["雙修冷卻(秒)"]) || 300, perk: r["專屬雙修奇遇效果"]
+      id: col(r, "道侶ID", 0), name: col(r, "道侶名號|名稱", 1), title: col(r, "身分|背景", 2), r: num(col(r, "解鎖境界", 3)), cost: num(col(r, "結緣靈石|消耗", 4)),
+      gift: col(r, "禮物偏好", 5), eff: mapEff(col(r, "常駐被動", 5)), b: (gN && gN[0] ? parseFloat(gN[0]) : 1) / 100, inc: (gN && gN[1] ? parseFloat(gN[1]) : 0.1) / 100,
+      dualB: pct(col(r, "雙修核心|雙修加成", 6)) || 0.3, dur: num(col(r, "增益持續|持續", 7)) || 120, cd: num(col(r, "雙修冷卻|冷卻", 8)) || 300, perk: col(r, "奇遇效果|專屬", 9)
     };
   });
-  DB.sects = (RAW["09_sects.csv"] || []).filter(r => r["模組類型"] === "十八宗門").map(r => ({
-    id: r["項目ID"], name: r["項目名稱"], r: num(r["解鎖境界ID"]), pop: 240 + num(r["解鎖境界ID"]) * 35,
-    eff: mapEff(r["晉升考核守關戰力/光環倍率"]), val: pct(r["晉升考核守關戰力/光環倍率"]),
-    desc: r["晉升考核守關戰力/光環倍率"]
+  DB.sects = (RAW["09_sects.csv"] || []).filter(r => col(r, "模組類型", 0).includes("宗門")).map(r => ({
+    id: col(r, "項目ID", 1), name: col(r, "項目名稱", 2), r: num(col(r, "解鎖境界", 3)), pop: 240 + num(col(r, "解鎖境界", 3)) * 35,
+    eff: mapEff(col(r, "光環|考核", 5)), val: pct(col(r, "光環|考核", 5)), desc: col(r, "光環|考核", 5)
   }));
-  DB.sectRanks = (RAW["09_sects.csv"] || []).filter(r => r["模組類型"] === "宗門職位").map((r, idx) => ({
-    id: r["項目ID"], name: r["項目名稱"], r: num(r["解鎖境界ID"]), cost: num(r["晉升條件與扣除貢獻"]),
-    guard: num(r["晉升考核守關戰力/光環倍率"]), sal: num(r["任務/俸祿/稅收分紅"]),
-    dailyMax: 3 + idx, armyMult: 1 + idx * 0.45, desc: r["任務/俸祿/稅收分紅"]
+  DB.sectRanks = (RAW["09_sects.csv"] || []).filter(r => col(r, "模組類型", 0).includes("職位")).map((r, idx) => ({
+    id: col(r, "項目ID", 1), name: col(r, "項目名稱", 2), r: num(col(r, "解鎖境界", 3)), cost: num(col(r, "晉升條件|扣除貢獻", 4)),
+    guard: num(col(r, "守關戰力|考核", 5)), sal: num(col(r, "俸祿|分紅", 6)), dailyMax: 3 + idx, armyMult: 1 + idx * 0.45, desc: col(r, "俸祿|分紅", 6)
   }));
-  DB.sectTasks = (RAW["09_sects.csv"] || []).filter(r => r["模組類型"] === "宗門任務").map(r => {
-    const rw = (r["晉升考核守關戰力/光環倍率"] || "").match(/\d+/g);
-    return {
-      id: r["項目ID"], name: r["項目名稱"], r: num(r["解鎖境界ID"]),
-      lim: num(r["晉升條件與扣除貢獻"]) || 1,
-      c: rw && rw[0] ? parseInt(rw[0]) : 10,
-      s: rw && rw[1] ? parseInt(rw[1]) : 10,
-      tag: r["任務/俸祿/稅收分紅"]
-    };
+  DB.sectTasks = (RAW["09_sects.csv"] || []).filter(r => col(r, "模組類型", 0).includes("任務")).map(r => {
+    const rw = col(r, "光環|考核|獎勵", 5).match(/\d+/g);
+    return { id: col(r, "項目ID", 1), name: col(r, "項目名稱", 2), r: num(col(r, "解鎖境界", 3)), lim: num(col(r, "條件|限額", 4)) || 1, c: rw && rw[0] ? parseInt(rw[0]) : 20, s: rw && rw[1] ? parseInt(rw[1]) : 40, tag: col(r, "分紅|說明", 6) };
   });
-  DB.tourneys = (RAW["09_sects.csv"] || []).filter(r => r["模組類型"] === "宗門大比").map(r => ({
-    id: r["項目ID"], name: r["項目名稱"], r: num(r["解鎖境界ID"]),
-    cd: num(r["晉升條件與扣除貢獻"]) || 14400,
-    pow: num((r["晉升考核守關戰力/光環倍率"] || "").split("決賽戰力")[1]) || 600,
-    aura: pct(r["任務/俸祿/稅收分紅"]) || 0.05, desc: r["任務/俸祿/稅收分紅"]
+  DB.tourneys = (RAW["09_sects.csv"] || []).filter(r => col(r, "模組類型", 0).includes("大比")).map(r => ({
+    id: col(r, "項目ID", 1), name: col(r, "項目名稱", 2), r: num(col(r, "解鎖境界", 3)), cd: num(col(r, "條件|冷卻", 4)) || 14400,
+    pow: num(col(r, "決賽戰力|考核", 5).split("決賽")[1]) || 600, aura: pct(col(r, "分紅|獎勵", 6)) || 0.05, desc: col(r, "分紅|獎勵", 6)
   }));
 }
 function buildExtraCSV() {
   DB.cities = (RAW["10_city_war.csv"] || []).map(r => {
-    const recM = (r["稅收與募兵加成(每2小時)"] || "").match(/募兵\+?(\d+)/);
+    const recM = col(r, "募兵|稅收", 7).match(/募兵\+?(\d+)/);
     return {
-      id: r["據點ID"], name: r["據點名稱"],
-      type: (r["據點類型"] || "").includes("總壇") ? "base" : ((r["據點類型"] || "").includes("朝廷") ? "royal" : "city"),
-      owner: r["開局初始歸屬(宗門ID/無主)"] === "無主" ? null : r["開局初始歸屬(宗門ID/無主)"],
-      x: num(r["地圖X座標(%)"]), y: num(r["地圖Y座標(%)"]),
-      adj: (r["相鄰連接據點"] || "").split("|").filter(Boolean),
-      def: num(r["基礎守軍戰力(軍團級)"]), tax: num(r["稅收與募兵加成(每2小時)"]) || 1.0,
-      rec: recM ? parseInt(recM[1]) : 1,
-      eff: mapEff(r["佔領全宗光環加成"]), val: pct(r["佔領全宗光環加成"]),
-      siege: pct(r["每2小時動態攻城機率"]) || 0.3, desc: r["佔領全宗光環加成"]
+      id: col(r, "據點ID", 0), name: col(r, "據點名稱", 1), type: col(r, "據點類型", 2).includes("總壇") ? "base" : (col(r, "據點類型", 2).includes("朝廷") ? "royal" : "city"),
+      owner: col(r, "初始歸屬|歸屬", 3) === "無主" ? null : col(r, "初始歸屬|歸屬", 3), x: num(col(r, "X座標", 4)), y: num(col(r, "Y座標", 5)),
+      adj: col(r, "相鄰|連接", 6).split("|").filter(Boolean), def: num(col(r, "守軍戰力", 7)) || 200, tax: num(col(r, "稅收", 8)) || 1.0,
+      rec: recM ? parseInt(recM[1]) : 1, eff: mapEff(col(r, "光環加成", 9)), val: pct(col(r, "光環加成", 9)), siege: pct(col(r, "攻城機率", 10)) || 0.3, desc: col(r, "光環加成", 9)
     };
   });
   DB.adventures = (RAW["11_adventures.csv"] || []).map(r => {
-    const ep = (r["單隻野怪戰力範圍"] || "").match(/\d+/g);
-    const sp = (r["多元機率戰利品池(每次隨機抽取)"] || "").match(/(\d+)至(\d+)靈石/);
-    const en = (r["遭遇敵人數(一打多範圍)"] || "").match(/\d+/g);
-    const e0 = ep ? parseInt(ep[0]) : 10, e1 = ep && ep[1] ? parseInt(ep[1]) : e0;
-    const s0 = sp ? parseInt(sp[1]) : 20, s1 = sp ? parseInt(sp[2]) : 40;
-    const n0 = en ? parseInt(en[0]) : 1, n1 = en && en[1] ? parseInt(en[1]) : n0;
+    const ep = col(r, "野怪戰力", 8).match(/\d+/g), sp = col(r, "戰利品池|靈石掉落", 9).match(/(\d+)至(\d+)靈石/), en = col(r, "遭遇敵人|一打多", 7).match(/\d+/g);
     return {
-      id: r["秘境ID"], name: r["秘境名稱"], r: num(r["適用境界ID"]), recPow: num(r["推薦戰力"]),
-      cd: num(r["探索冷卻(秒)"]), cost: num(r["準備盤纏(消耗靈石)"]), ambush: pct(r["基礎遇怪率(動態浮動)"]) || 0.4,
-      minE: n0, maxE: n1, ePow: Array.of(e0, e1), s: Array.of(s0, s1),
-      poolDesc: r["多元機率戰利品池(每次隨機抽取)"]
+      id: col(r, "秘境ID", 0), name: col(r, "秘境名稱", 1), r: num(col(r, "適用境界", 2)), recPow: num(col(r, "推薦戰力", 3)), cd: num(col(r, "冷卻", 4)) || 60,
+      cost: num(col(r, "盤纏", 5)), ambush: pct(col(r, "遇怪率", 6)) || 0.4, minE: en ? parseInt(en[0]) : 1, maxE: en && en[1] ? parseInt(en[1]) : 2,
+      ePow: Array.of(ep ? parseInt(ep[0]) : 20, ep && ep[1] ? parseInt(ep[1]) : 35), s: Array.of(sp ? parseInt(sp[1]) : 20, sp ? parseInt(sp[2]) : 45), poolDesc: col(r, "戰利品池", 9)
     };
   });
-  DB.towers = (RAW["12_demon_tower_and_dungeons.csv"] || []).filter(r => r["模組類型"] === "鎮妖塔").map(r => {
-    const p = (r["單體守塔戰力範圍"] || "").match(/\d+/g);
-    const sw = (r["每日一鍵掃蕩獎勵(現實每日1次)"] || "").match(/\d+/g);
-    return {
-      r: num(r["適用境界ID"]), name: r["項目名稱"],
-      minP: p ? parseInt(p[0]) : 30, maxP: p && p[1] ? parseInt(p[1]) : 210,
-      f5: r["逢五層一對多妖群(第5/15...95層)"], f10: r["逢十王關陣容(妖王首領+護衛小兵)"],
-      sweepS: sw ? parseInt(sw[0]) : 400, sweepF: sw && sw[1] ? parseInt(sw[1]) : 2
-    };
+  DB.towers = (RAW["12_demon_tower_and_dungeons.csv"] || []).filter(r => col(r, "模組類型", 0).includes("鎮妖塔")).map(r => {
+    const p = col(r, "單體守塔|戰力範圍", 5).match(/\d+/g), sw = col(r, "每日一鍵掃蕩|掃蕩獎勵", 8).match(/\d+/g);
+    return { r: num(col(r, "適用境界", 3)), name: col(r, "項目名稱", 2), minP: p ? parseInt(p[0]) : 30, maxP: p && p[1] ? parseInt(p[1]) : 210, f5: col(r, "逢五層", 5), f10: col(r, "逢十王關", 6), sweepS: sw ? parseInt(sw[0]) : 400, sweepF: sw && sw[1] ? parseInt(sw[1]) : 2 };
   });
-  DB.dungeons = (RAW["12_demon_tower_and_dungeons.csv"] || []).filter(r => r["模組類型"] === "古修地宮").map(r => ({
-    id: r["項目ID"], name: r["項目名稱"], r: num(r["適用境界ID"]), desc: r["敵方陣容與戰力配置"], reward: r["通關核心重賞/掃蕩獎勵"]
+  DB.dungeons = (RAW["12_demon_tower_and_dungeons.csv"] || []).filter(r => col(r, "模組類型", 0).includes("地宮")).map(r => ({
+    id: col(r, "項目ID", 1), name: col(r, "項目名稱", 2), r: num(col(r, "適用境界", 3)), desc: col(r, "陣容|戰力配置", 5), reward: col(r, "核心重賞|通關", 6)
   }));
   DB.shop = (RAW["13_market_shop.csv"] || []).map(r => ({
-    cat: r["商品分類"], id: r["商品ID"], name: r["商品名稱"], r: num(r["解鎖境界ID"]),
-    priceRaw: r["購買單價(靈石)"], price: num(r["購買單價(靈石)"]), lim: num(r["每日/生涯限購"]),
-    lifeLim: (r["每日/生涯限購"] || "").includes("生涯"), refId: r["對應關聯道具ID"], desc: r["商品詳細效果與經濟平衡說明"]
+    cat: col(r, "商品分類", 0), id: col(r, "商品ID", 1), name: col(r, "商品名稱", 2), r: num(col(r, "解鎖境界", 3)),
+    priceRaw: col(r, "單價", 4), price: num(col(r, "單價", 4)), lim: num(col(r, "限購", 5)), lifeLim: col(r, "限購", 5).includes("生涯"), refId: col(r, "關聯道具", 6), desc: col(r, "詳細效果|說明", 7)
   }));
-  DB.rankTop = (RAW["14_immortal_ranking.csv"] || []).filter(r => r["榜單分區"] === "仙人榜").map(r => ({
-    rank: num(r["排名"]), id: r["修士ID"], name: r["修士名號"], sect: r["所屬門派(連動09_sects)"],
-    initPow: num(r["開局初始戰力"]), maxPow: num(r["90天巔峰戰力"]), desc: r["修士天賦與動態成長說明"]
+  DB.rankTop = (RAW["14_immortal_ranking.csv"] || []).filter(r => col(r, "榜單分區", 0).includes("仙人榜")).map(r => ({
+    rank: num(col(r, "排名", 1)), id: col(r, "修士ID", 2), name: col(r, "修士名號", 3), sect: col(r, "所屬門派", 4), initPow: num(col(r, "開局初始戰力", 6)) || 25, maxPow: num(col(r, "90天巔峰戰力", 8)) || 10000, desc: col(r, "成長說明|生平", 10)
   }));
   DB.events = (RAW["16_random_events.csv"] || []).map(r => ({
-    id: r["事件ID"], title: r["事件標題"], cond: r["觸發條件與UI顯示方式"], text: r["事件情境描述"],
-    optA: r["選項A(主動抉擇)"], resA: r["選項A結果機率與效果"], optB: r["選項B(穩健/保守抉擇)"], resB: r["選項B結果機率與效果"]
+    id: col(r, "事件ID", 0), title: col(r, "事件標題", 1), cond: col(r, "觸發條件", 2), text: col(r, "情境描述", 3), optA: col(r, "選項A", 4), resA: col(r, "選項A結果", 5), optB: col(r, "選項B", 6), resB: col(r, "選項B結果", 7)
   }));
   DB.achievements = (RAW["17_achievements.csv"] || []).map(r => ({
-    cat: r["成就分類"], id: r["成就ID"], name: r["成就名稱"], cond: r["達成條件門檻"],
-    title: r["解鎖永久稱號"], eff: mapEff(r["永久被動屬性加成"]), val: pct(r["永久被動屬性加成"]), desc: r["成就碑林背景說明"]
+    cat: col(r, "成就分類", 0), id: col(r, "成就ID", 1), name: col(r, "成就名稱", 2), cond: col(r, "達成條件", 3), title: col(r, "永久稱號", 4), eff: mapEff(col(r, "被動屬性|屬性加成", 5)), val: pct(col(r, "被動屬性|屬性加成", 5)), desc: col(r, "背景說明|說明", 6)
   }));
 }
 let G = null;
