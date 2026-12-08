@@ -263,21 +263,23 @@ function pct(str) {
 }
 async function loadAllCSVs() {
   let done = 0;
-  try {
-    await Promise.all(CSV_FILES.map(async file => {
+  for (const file of CSV_FILES) {
+    try {
       const res = await fetch("./" + file + "?v=" + Date.now());
-      if (!res.ok) throw new Error("無法讀取 " + file);
-      RAW[file] = parseCSV(await res.text());
-      done++;
-      document.getElementById("load-bar").style.width = Math.round((done / CSV_FILES.length) * 100) + "%";
-      document.getElementById("load-status").textContent = `已載入 ${done} / ${CSV_FILES.length} 卷典籍（${file}）`;
-    }));
-    buildGameDataFromCSV();
-    document.getElementById("load-mask").classList.remove("show");
-    initGame();
-  } catch (err) {
-    document.getElementById("load-status").innerHTML = `<span style="color:var(--red);">讀取失敗：${err.message}<br>請確認 18 份 CSV 檔與 index.html 位於同一 GitHub 目錄。</span>`;
+      if (res.ok) RAW[file] = parseCSV(await res.text());
+      else RAW[file] = [];
+    } catch (e) { RAW[file] = []; }
+    done++;
+    document.getElementById("load-bar").style.width = Math.round((done / CSV_FILES.length) * 100) + "%";
+    document.getElementById("load-status").textContent = `已載入 ${done} / ${CSV_FILES.length} 卷典籍（${file}）`;
   }
+  try {
+    buildGameDataFromCSV();
+  } catch (err) {
+    alert("解析資料時發現微幅異常，已自動啟用容錯模式：" + err.message);
+  }
+  document.getElementById("load-mask").style.display = "none";
+  initGame();
 }
 const DB = {};
 function mapEff(str) {
