@@ -2,760 +2,498 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>修仙錄</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
-html{width:100%;background:#0f172a;color:#e2e8f0}
-body{width:100%;max-width:100vw;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;background:#0f172a;color:#e2e8f0;padding:env(safe-area-inset-top,8px) 8px 115px 8px}
-.container{width:100%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:10px;align-items:start}
-.main-col{width:100%;min-width:0;display:flex;flex-direction:column;gap:8px}
-.side-col{position:sticky;top:8px}
-.card{width:100%;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
-.header-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
-.stat-box{background:#0f172a;padding:6px 4px;border-radius:8px;border:1px solid #1e293b;min-width:0}
-.stat-label{font-size:.68rem;color:#94a3b8}
-.stat-val{font-size:.88rem;font-weight:bold;color:#38bdf8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.res-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#0f172a;padding:7px 6px;border-radius:8px;font-size:.78rem;margin-top:8px;text-align:center}
-.res-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.progress-wrap{background:#0f172a;height:20px;border-radius:10px;overflow:hidden;position:relative;border:1px solid #334155;margin:8px 0}
-.progress-fill{background:linear-gradient(90deg,#0284c7,#38bdf8);height:100%;width:0%;transition:width .25s}
-.progress-text{position:absolute;width:100%;text-align:center;top:1px;font-size:.75rem;font-weight:bold;text-shadow:1px 1px 2px #000}
-.btn-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-button{border:none;border-radius:8px;padding:8px 10px;font-weight:bold;cursor:pointer;color:#fff;transition:.12s;font-size:.8rem;min-height:36px}
-button:active:not(:disabled){transform:scale(0.96)}
-button:disabled{opacity:.45;cursor:not-allowed}
-.btn-blue{background:#0284c7}.btn-gold{background:#d97706}.btn-green{background:#059669}
-.btn-purple{background:#7c3aed}.btn-pink{background:#db2777}.btn-red{background:#dc2626}
-.tabs{display:flex;overflow-x:auto;gap:5px;border-bottom:2px solid #334155;padding-bottom:8px;margin-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab-btn{background:#0f172a;color:#94a3b8;padding:7px 11px;border-radius:8px;font-size:.8rem;white-space:nowrap;flex-shrink:0;border:1px solid #334155}
-.tab-btn.active{background:#0284c7;color:#fff;border-color:#38bdf8}
-.tab-pane{display:none;width:100%}.tab-pane.active{display:block}
-.list-item{display:flex;justify-content:space-between;align-items:center;background:#0f172a;padding:8px;border-radius:8px;margin-bottom:6px;border:1px solid #1e293b;gap:6px;width:100%}
-.item-info{flex:1;min-width:0;word-break:break-word}
-.item-title{font-weight:bold;font-size:.84rem;color:#f8fafc;line-height:1.3}
-.item-desc{font-size:.72rem;color:#94a3b8;margin-top:2px;line-height:1.35}
-.list-item button{flex-shrink:0;padding:7px 9px;font-size:.75rem;white-space:nowrap}
-.badge-tag{font-size:.66rem;padding:1px 5px;border-radius:4px;color:#fff;margin-left:3px;vertical-align:middle}
-.log-box{height:calc(100vh - 75px);min-height:420px;overflow-y:auto;background:#090d16;padding:6px 8px;border-radius:8px;font-size:.76rem;line-height:1.45;border:1px solid #1e293b;-webkit-overflow-scrolling:touch}
-.log-good{color:#34d399}.log-bad{color:#f87171}.log-special{color:#fbbf24;font-weight:bold}
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;z-index:9999;padding:12px}
-.modal-box{background:#1e293b;border:2px solid #475569;border-radius:12px;width:100%;max-width:460px;padding:14px}
-.hp-bar-bg{background:#334155;height:14px;border-radius:7px;overflow:hidden;margin:4px 0 8px}.hp-bar-fill{height:100%;transition:width .2s}
-select,input{background:#0f172a;color:#fff;border:1px solid #334155;padding:6px 8px;border-radius:8px;font-size:.82rem;min-height:34px;max-width:100%}
-h3{font-size:.88rem;color:#38bdf8;margin:10px 0 6px;border-left:3px solid #38bdf8;padding-left:7px}
-
-@media(max-width:850px){
-    .container{display:block;width:100%}
-    .header-grid{grid-template-columns:repeat(2,1fr)}
-    .btn-row button{flex:1 1 auto;text-align:center}
-    .side-col{position:fixed;bottom:0;left:0;right:0;z-index:900;border-radius:12px 12px 0 0;border-bottom:none;padding:6px 8px env(safe-area-inset-bottom,6px) 8px;background:rgba(15,23,42,.96);backdrop-filter:blur(6px);box-shadow:0 -4px 12px rgba(0,0,0,.6)}
-    .log-box{height:68px;min-height:68px;font-size:.73rem}
-}
+  :root {
+    --bg-main: #0f1318; --bg-panel: #171d24; --bg-card: #1f2730;
+    --border: #2e3a47; --gold: #d4af37; --gold-light: #f3d473;
+    --text: #e2e8f0; --text-dim: #8b9bb0; --green: #4ade80;
+    --red: #f87171; --blue: #60a5fa; --purple: #c084fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-main); color: var(--text);
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    line-height: 1.5; padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(180deg, #1b222c 0%, var(--bg-main) 100%);
+    border-bottom: 1px solid var(--gold); padding: 12px 16px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .top-bar {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .game-title { font-size: 1.3rem; font-weight: bold; color: var(--gold-light); letter-spacing: 2px; }
+  .res-group { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.9rem; }
+  .res-item { background: var(--bg-card); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); }
+  .res-val { color: var(--gold-light); font-weight: bold; margin-left: 4px; }
+  .nav-tabs {
+    max-width: 1280px; margin: 12px auto 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px;
+  }
+  .tab-btn {
+    background: var(--bg-panel); color: var(--text-dim); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; transition: 0.2s;
+  }
+  .tab-btn.active { background: var(--gold); color: #111; font-weight: bold; border-color: var(--gold-light); }
+</style>
+<style>
+  .container { max-width: 1280px; margin: 14px auto; padding: 0 16px; }
+  .tab-page { display: none; }
+  .tab-page.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--bg-panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px; margin-bottom: 12px;
+  }
+  .card h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .btn {
+    background: #273240; color: var(--text); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 0.85rem; transition: 0.15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-light); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-gold { background: linear-gradient(180deg, #d4af37, #a88720); color: #111; font-weight: bold; border: none; }
+  .btn-red { background: #5c1d1d; border-color: #992b2b; color: #fecaca; }
+  .progress-wrap { background: #0b0e12; height: 18px; border-radius: 9px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, #b8860b, #f3d473); transition: width 0.2s; }
+  .badge { display: inline-block; padding: 2px 6px; font-size: 0.75rem; border-radius: 4px; background: #26303d; color: var(--gold-light); margin-right: 4px; }
+  .log-box {
+    background: #0b0e12; border: 1px solid var(--border); border-radius: 6px;
+    height: 180px; overflow-y: auto; padding: 10px; font-size: 0.85rem; color: var(--text-dim);
+  }
+  .log-box p { margin-bottom: 4px; border-bottom: 1px dashed #1c242e; padding-bottom: 3px; }
+  .modal-mask {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+    z-index: 999; justify-content: center; align-items: center; padding: 16px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-box {
+    background: var(--bg-panel); border: 1px solid var(--gold); border-radius: 10px;
+    max-width: 680px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 18px;
+  }
+  #map-wrap { position: relative; width: 100%; height: 520px; background: #10161d; border: 1px solid var(--gold); border-radius: 8px; overflow: hidden; }
+  .map-node {
+    position: absolute; transform: translate(-50%, -50%); padding: 3px 6px; font-size: 0.72rem;
+    border-radius: 4px; cursor: pointer; white-space: nowrap; border: 1px solid #555; background: #1e2631; z-index: 2;
+  }
 </style>
 </head>
 <body>
+<header>
+  <div class="top-bar">
+    <div class="game-title">修仙錄</div>
+    <div class="res-group">
+      <div class="res-item">境界:<span id="top-realm" class="res-val">練氣一層</span></div>
+      <div class="res-item">戰力:<span id="top-power" class="res-val">25</span></div>
+      <div class="res-item">靈石:<span id="top-stone" class="res-val">0</span></div>
+      <div class="res-item">靈草:<span id="top-herb" class="res-val">0</span></div>
+      <div class="res-item">骨齡/壽元:<span id="top-age" class="res-val">16/180歲</span></div>
+      <div class="res-item">遊戲天數:<span id="top-day" class="res-val">第1天</span></div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="btn" onclick="openInboxModal()">傳書匣 <span id="inbox-badge" class="badge" style="background:#991b1b;color:#fff;">0</span></button>
+      <button class="btn" onclick="openSaveModal()">存檔/轉世</button>
+    </div>
+  </div>
+  <div class="nav-tabs" id="nav-tabs">
+    <button class="tab-btn active" data-tab="tab-cult">修煉突破</button>
+    <button class="tab-btn" data-tab="tab-gear">神兵功法</button>
+    <button class="tab-btn" data-tab="tab-home">洞府靈田</button>
+    <button class="tab-btn" data-tab="tab-alchemy">地火煉丹</button>
+    <button class="tab-btn" data-tab="tab-companion">靈寵仙侶</button>
+    <button class="tab-btn" data-tab="tab-sect">宗門大比</button>
+    <button class="tab-btn" data-tab="tab-map">江湖版圖</button>
+    <button class="tab-btn" data-tab="tab-explore">秘境地宮</button>
+    <button class="tab-btn" data-tab="tab-shop">修仙坊市</button>
+    <button class="tab-btn" data-tab="tab-rank">仙人榜·成就</button>
+  </div>
+</header>
 <div class="container">
-    <div class="card">
-        <div class="header-grid">
-            <div class="stat-box"><div class="stat-label">當前境界</div><div class="stat-val" id="ui-realm">練氣·一層</div></div>
-            <div class="stat-box"><div class="stat-label">綜合戰力</div><div class="stat-val" id="ui-power" style="color:#fbbf24">100</div></div>
-            <div class="stat-box"><div class="stat-label">骨齡 / 壽元</div><div class="stat-val" id="ui-age">16 / 100 歲</div></div>
-            <div class="stat-box"><div class="stat-label">所屬勢力</div><div class="stat-val" id="ui-sect-badge" style="color:#a78bfa">逍遙散修</div></div>
-        </div>
-        <div class="res-bar">
-            <span>💎 靈石: <b id="ui-stones">60</b></span><span>🌿 靈草: <b id="ui-herbs">0</b></span>
-            <span>💊 破境丹: <b id="ui-pills">0</b></span><span>🔩 精鐵: <b id="ui-iron">3</b></span>
-            <span>📜 殘頁: <b id="ui-pages">1</b></span><span>💕 信物: <b id="ui-love">5</b></span>
-        </div>
-        <div class="progress-wrap"><div class="progress-fill" id="ui-qi-bar"></div><div class="progress-text" id="ui-qi-text">0 / 200</div></div>
-        <div style="display:flex;justify-content:space-between;font-size:.78rem;color:#94a3b8">
-            <span>自動吐納：<b id="ui-qi-rate" style="color:#38bdf8">+4/秒</b></span><span id="ui-buff-text" style="color:#fbbf24"></span>
-        </div>
-        <div class="btn-row">
-            <button class="btn-gold" id="btn-break" onclick="attemptBreakthrough(false)" disabled>⚡ 衝擊瓶頸</button>
-            <button class="btn-purple" id="btn-break-pill" onclick="attemptBreakthrough(true)" disabled>💊 丹藥破境</button>
-            <button class="btn-green" onclick="saveGame(true)" style="margin-left:auto">💾 存檔</button>
-            <button class="btn-red" onclick="resetGame()">🔄 重修</button>
-        </div>
+  <!-- 1. 修煉突破 -->
+  <div id="tab-cult" class="tab-page active">
+    <div class="grid-2">
+      <div class="card">
+        <h3>道基與吐納</h3>
+        <div id="cult-status"></div>
+        <div class="progress-wrap"><div id="qi-bar" class="progress-bar" style="width:0%"></div></div>
+        <div id="qi-text" style="font-size:0.88rem;margin-bottom:10px;">0 / 4,000</div>
+        <div id="bt-controls" style="margin-bottom:10px;"></div>
+        <button class="btn btn-gold" onclick="attemptBreakthrough()">衝擊境界瓶頸</button>
+        <button class="btn" onclick="manualMeditate()">運轉周天(+3秒吐納)</button>
+      </div>
+      <div class="card">
+        <h3>修士屬性詳情與修行日誌</h3>
+        <div id="stat-details" style="font-size:0.86rem;margin-bottom:10px;"></div>
+        <div id="game-log" class="log-box"></div>
+      </div>
     </div>
-
-    <div class="card">
-        <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('cave',this)">🏡 洞府靈寵</button>
-            <button class="tab-btn" onclick="switchTab('forge',this)">⚔️ 煉丹神兵</button>
-            <button class="tab-btn" onclick="switchTab('skills',this)">📖 絕世功法</button>
-            <button class="tab-btn" onclick="switchTab('sect',this)">🏛️ 宗門勢力</button>
-            <button class="tab-btn" onclick="switchTab('partner',this)">💕 仙侶雙修</button>
-            <button class="tab-btn" onclick="switchTab('world',this)">🗺️ 歷練爭霸</button>
-        </div>
-        <div id="tab-cave" class="tab-pane active">
-            <h3>洞府靈脈建設</h3>
-            <div class="list-item"><div class="item-info"><div class="item-title">🔮 聚靈陣 <span id="ui-arr-lv" class="badge-tag" style="background:#0284c7">Lv.1</span></div><div class="item-desc">大幅提升基礎自動吐納速度</div></div><button class="btn-blue" onclick="upgradeBuilding('arr')">升級 (<span id="ui-arr-cost">30</span>💎)</button></div>
-            <div class="list-item"><div class="item-info"><div class="item-title">🌿 靈藥園 <span id="ui-garden-lv" class="badge-tag" style="background:#059669">Lv.1</span></div><div class="item-desc">每 3 秒自動培育並收成靈草</div></div><button class="btn-green" onclick="upgradeBuilding('garden')">擴建 (<span id="ui-garden-cost">50</span>💎)</button></div>
-            <div class="list-item"><div class="item-info"><div class="item-title">⛏️ 靈石礦脈 <span id="ui-mine-lv" class="badge-tag" style="background:#d97706">Lv.0</span></div><div class="item-desc">每 2 秒自動開採靈石（隨境界倍增）</div></div><button class="btn-gold" onclick="upgradeBuilding('mine')">開採 (<span id="ui-mine-cost">150</span>💎)</button></div>
-            <div class="list-item"><div class="item-info"><div class="item-title">📚 藏經閣 <span id="ui-lib-lv" class="badge-tag" style="background:#7c3aed">Lv.0</span></div><div class="item-desc">每級永久增加 12% 全局吐納效率</div></div><button class="btn-purple" onclick="upgradeBuilding('lib')">修繕 (<span id="ui-lib-cost">200</span>💎)</button></div>
-            <h3>上古神獸靈寵</h3>
-            <div id="pet-list"></div>
-        </div>
-        <div id="tab-forge" class="tab-pane">
-            <h3>丹道爐鼎煉製</h3>
-            <div id="ui-danxia-hint" style="font-size:.78rem;color:#fbbf24;margin-bottom:6px"></div>
-            <div class="btn-row" style="margin-bottom:10px">
-                <button class="btn-purple" onclick="craftItem('breakPill')">💊 煉製破境丹 (<span id="ui-break-pill-cost">25</span>🌿)</button>
-                <button class="btn-blue" onclick="craftItem('qiPill')">🧪 煉製聚氣丹 (15🌿)</button>
-                <button class="btn-gold" onclick="craftItem('bodyPill')">💪 煉製洗髓丹 (30🌿)</button>
-            </div>
-            <h3>坊市靈草收購</h3>
-            <div class="btn-row" style="margin-bottom:10px">
-                <button class="btn-green" onclick="sellHerbs(50)">🌿 販售 50 靈草 (+<span id="ui-herb-price50">100</span>💎)</button>
-                <button class="btn-gold" onclick="sellHerbs('all')">💰 全部出售 (+<span id="ui-herb-priceAll">0</span>💎)</button>
-            </div>
-            <h3>珍寶材料坊市（靈石直購）</h3>
-            <div class="btn-row" style="margin-bottom:10px">
-                <button class="btn-blue" onclick="buyMat('iron')">🔩 精鐵 ×1 (<span id="ui-buy-iron">80</span>💎)</button>
-                <button class="btn-purple" onclick="buyMat('pages')">📜 殘頁 ×1 (<span id="ui-buy-pages">150</span>💎)</button>
-                <button class="btn-pink" onclick="buyMat('love')">💕 定情信物 ×1 (<span id="ui-buy-love">120</span>💎)</button>
-                <button class="btn-gold" onclick="buyMat('pills')">💊 破境丹 ×1 (<span id="ui-buy-pills">200</span>💎)</button>
-            </div>
-            <h3>本命裝備與鍛造</h3>
-            <div class="list-item"><div class="item-info"><div class="item-title">🗡️ 武器：<span id="eq-weapon-name">木劍</span></div><div class="item-desc" id="eq-weapon-stat"></div></div><button class="btn-gold" id="btn-forge-weapon" onclick="forgeSlot('weapon')">強化</button></div>
-            <div class="list-item"><div class="item-info"><div class="item-title">🛡️ 防具：<span id="eq-armor-name">粗布衣</span></div><div class="item-desc" id="eq-armor-stat"></div></div><button class="btn-gold" id="btn-forge-armor" onclick="forgeSlot('armor')">強化</button></div>
-            <div class="list-item"><div class="item-info"><div class="item-title">🔮 法寶：<span id="eq-treasure-name">未裝備</span></div><div class="item-desc" id="eq-treasure-stat"></div></div><button class="btn-gold" id="btn-forge-treasure" onclick="forgeSlot('treasure')">強化</button></div>
-            <h3>儲物袋</h3>
-            <div id="bag-list"></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-                <h3 style="margin:0">萬寶樓神兵譜 (50件)</h3>
-                <select id="shop-filter" onchange="updateUI()">
-                    <option value="all">全部部位</option><option value="weapon">武器</option><option value="armor">防具</option><option value="treasure">法寶</option>
-                </select>
-            </div>
-            <div id="shop-list" style="margin-top:6px;max-height:250px;overflow-y:auto"></div>
-        </div>
-        <div id="tab-skills" class="tab-pane">
-            <div class="stat-box" style="text-align:left;margin-bottom:8px;border-color:#7c3aed"><div class="stat-label">當前主修功法</div><div class="stat-val" id="ui-active-skill-name" style="color:#a78bfa"></div><div class="item-desc" id="ui-active-skill-desc"></div></div>
-            <h3>功法秘籍閣 (20種絕學，已學皆提供被動基礎加成)</h3>
-            <div id="skill-list" style="max-height:360px;overflow-y:auto"></div>
-        </div>
-        <div id="tab-sect" class="tab-pane">
-            <div id="sect-none-view"><h3>九州十大仙門（擇一拜入）</h3><div id="sect-list"></div></div>
-            <div id="sect-member-view" style="display:none">
-                <div class="stat-box" style="text-align:left;margin-bottom:8px">
-                    <div style="display:flex;justify-content:space-between"><b id="ui-sect-name" style="color:#38bdf8;font-size:1rem"></b><span>職位：<b id="ui-sect-rank" style="color:#fbbf24"></b> | 貢獻：<b id="ui-sect-contrib" style="color:#34d399">0</b></span></div>
-                    <div class="item-desc" id="ui-sect-bonus" style="margin-top:4px"></div>
-                    <div class="btn-row"><button class="btn-gold" id="btn-salary" onclick="claimSalary()">💰 領取俸祿</button><button class="btn-purple" id="btn-promote" onclick="promoteSectRank()">⚔️ 職位晉升考核</button><button class="btn-red" onclick="leaveSect()" style="margin-left:auto">🚪 叛出(200💎)</button></div>
-                </div>
-                <h3>宗門定期大比</h3><div id="sect-comp-list"></div>
-                <h3>宗門懸賞任務 (12階)</h3><div id="sect-task-list" style="max-height:240px;overflow-y:auto"></div>
-            </div>
-        </div>
-        <div id="tab-partner" class="tab-pane">
-            <div id="partner-active-box" style="display:none" class="stat-box">
-                <div class="stat-val" id="ui-partner-name" style="color:#f472b6;font-size:1.1rem"></div>
-                <div style="font-size:.85rem;margin:4px 0">好感度：<b id="ui-partner-aff" style="color:#fbbf24">0</b></div>
-                <div class="item-desc" id="ui-partner-bonus"></div>
-                <div class="btn-row" style="justify-content:center;margin-top:8px"><button class="btn-pink" onclick="startDualCultivation()">💞 陰陽雙修 (45s)</button><button class="btn-gold" onclick="giftPartner()">🎁 贈送信物 (2💕)</button><button class="btn-blue" id="btn-chat" onclick="chatPartner()">💬 月下談心</button></div>
-            </div>
-            <div id="partner-select-box"><h3>紅塵仙緣（12位絕色道侶）</h3><div id="partner-list" style="max-height:360px;overflow-y:auto"></div></div>
-        </div>
-        <div id="tab-world" class="tab-pane">
-            <h3>鎮妖塔試煉</h3><div class="list-item"><div class="item-info"><div class="item-title">🗼 鎮妖塔第 <span id="ui-tower-lv">1</span> 層</div><div class="item-desc">守衛戰力：<span id="ui-tower-pow">300</span>（每3層殘頁、每5層破境丹）</div></div><button class="btn-purple" onclick="challengeTower()">挑戰</button></div>
-            <h3>九州秘境探索 (10大禁地)</h3><div id="map-list" style="max-height:200px;overflow-y:auto"></div>
-            <h3>十五仙城宗門爭霸</h3><div id="ui-siege-cd" style="font-size:.8rem;color:#f87171;margin-bottom:4px;display:none"></div><div id="city-list" style="max-height:200px;overflow-y:auto"></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><h3 style="margin:0">天機仙人榜 (500人，你：<span id="ui-my-rank" style="color:#fbbf24">-</span>)</h3><input type="text" id="npc-search" placeholder="搜尋道號或宗門..." oninput="updateUI()" style="width:150px"></div>
-            <div id="rank-list" style="margin-top:6px;max-height:240px;overflow-y:auto"></div>
-        </div>
+  </div>
+  <!-- 2. 神兵功法 -->
+  <div id="tab-gear" class="tab-page">
+    <div class="grid-2">
+      <div class="card"><h3>隨身神兵與煉器強化</h3><div id="gear-panel"></div></div>
+      <div class="card"><h3>絕世功法參悟(主修1槽/高效2槽)</h3><div id="skill-panel"></div></div>
     </div>
-    <div class="card"><div style="font-size:.8rem;color:#94a3b8;margin-bottom:4px">📜 修仙歷練日誌</div><div class="log-box" id="log-box"></div></div>
+  </div>
+  <!-- 3. 洞府靈田 -->
+  <div id="tab-home" class="tab-page">
+    <div class="grid-2">
+      <div class="card"><h3>洞府福地建築</h3><div id="home-panel"></div></div>
+      <div class="card"><h3>本命靈藥園(1分鐘~24小時靈植)</h3><div id="farm-panel"></div></div>
+    </div>
+  </div>
+  <!-- 4. 地火煉丹 -->
+  <div id="tab-alchemy" class="tab-page">
+    <div class="card"><h3>地火煉丹房(支援批量排程煉製)</h3><div id="alchemy-panel"></div></div>
+  </div>
+  <!-- 5. 靈寵仙侶 -->
+  <div id="tab-companion" class="tab-page">
+    <div class="grid-2">
+      <div class="card"><h3>萬獸馴靈苑(常駐光環+限出戰1隻)</h3><div id="pet-panel"></div></div>
+      <div class="card"><h3>仙侶同心居(18位道侶與本命雙修)</h3><div id="partner-panel"></div></div>
+    </div>
+  </div>
+  <!-- 6. 宗門大比 -->
+  <div id="tab-sect" class="tab-page">
+    <div class="grid-2">
+      <div class="card"><h3>宗門大殿、職位晉升與每日差事</h3><div id="sect-panel"></div></div>
+      <div class="card">
+        <h3>動態人數淘汰大比與本派仙人榜名錄</h3>
+        <div id="tourney-panel"></div>
+        <div id="sect-rank-panel" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+  <!-- 7. 江湖版圖 -->
+  <div id="tab-map" class="tab-page">
+    <div class="card">
+      <h3>江湖勢力版圖(53據點全連通・軍團兵力攻防・超5城觸發諸派聯合圍剿)</h3>
+      <div id="map-status" style="margin-bottom:8px;font-size:0.88rem;"></div>
+      <div id="map-wrap"><svg id="map-lines" style="position:absolute;inset:0;width:100%;height:100%;"></svg><div id="map-nodes"></div></div>
+      <div id="city-detail" style="margin-top:10px;"></div>
+    </div>
+  </div>
+  <!-- 8. 秘境地宮 -->
+  <div id="tab-explore" class="tab-page">
+    <div class="grid-2">
+      <div class="card"><h3>15大寫實山川秘境(預付盤纏・動態一打多)</h3><div id="adv-panel"></div></div>
+      <div class="card"><h3>百層鎮妖塔(逢五妖群/逢十王帶小兵)與古修地宮</h3><div id="tower-dng-panel"></div></div>
+    </div>
+  </div>
+  <!-- 9. 修仙坊市 -->
+  <div id="tab-shop" class="tab-page">
+    <div class="card"><h3>修仙坊市奇珍閣(種子、強化石、限量修為丹與掛機神器)</h3><div id="shop-panel"></div></div>
+  </div>
+  <!-- 10. 仙人榜與天道成就 -->
+  <div id="tab-rank" class="tab-page">
+    <div class="grid-2">
+      <div class="card"><h3>仙人榜(1至1000名動態成長・恩怨與摯友互動)</h3><div id="rank-panel"></div></div>
+      <div class="card"><h3>天道成就碑林(36項跨周目永久紀錄)</h3><div id="ach-panel"></div></div>
+    </div>
+  </div>
 </div>
-<div class="modal-overlay" id="combat-modal"><div class="modal-box">
-    <h3 id="combat-title" style="margin-top:0">⚔️ 宿命對決</h3>
-    <div style="font-size:.8rem;display:flex;justify-content:space-between"><span>我方氣血</span><span id="my-hp-text"></span></div><div class="hp-bar-bg"><div class="hp-bar-fill" id="my-hp-bar" style="background:#10b981;width:100%"></div></div>
-    <div style="font-size:.8rem;display:flex;justify-content:space-between"><span>敵方氣血</span><span id="en-hp-text"></span></div><div class="hp-bar-bg"><div class="hp-bar-fill" id="en-hp-bar" style="background:#ef4444;width:100%"></div></div>
-    <div class="log-box" id="combat-log" style="height:180px;margin:8px 0"></div>
-    <button class="btn-blue" id="combat-close-btn" style="width:100%;display:none" onclick="document.getElementById('combat-modal').style.display='none'">收起戰報</button>
-</div></div>
+
+<!-- 通用互動視窗(傳書匣 / 存檔轉世 / 離線結算 / 地宮探險) -->
+<div id="modal-mask" class="modal-mask"><div class="modal-box" id="modal-content"></div></div>
+
+<!-- 開局測靈根與選擇江湖出身視窗 -->
+<div id="start-mask" class="modal-mask">
+  <div class="modal-box">
+    <h2 style="color:var(--gold-light);margin-bottom:8px;">修仙錄 · 踏入仙途</h2>
+    <p style="font-size:0.88rem;color:var(--text-dim);margin-bottom:12px;">天地靈氣復甦，請先測試你的天生靈根，再選擇江湖出身開啟九十載仙途。</p>
+    <div id="root-roll-box" class="card"></div>
+    <div id="origin-select-box" class="grid-2" style="max-height:320px;overflow-y:auto;"></div>
+    <div style="margin-top:12px;text-align:right;"><button class="btn btn-gold" onclick="confirmNewGame()">確定身世・開啟仙途</button></div>
+  </div>
+</div>
 <script>
-const majorRealms=[
-    {name:"練氣",baseQi:200,growth:1.34,life:100,power:100},{name:"築基",baseQi:4500,growth:1.35,life:220,power:1400},
-    {name:"金丹",baseQi:110000,growth:1.36,life:500,power:18000},{name:"元嬰",baseQi:2800000,growth:1.37,life:1200,power:220000},
-    {name:"化神",baseQi:75000000,growth:1.38,life:2800,power:2600000},{name:"煉虛",baseQi:2100000000,growth:1.39,life:6000,power:32000000},
-    {name:"合體",baseQi:62000000000,growth:1.40,life:15000,power:400000000},{name:"大乘",baseQi:1900000000000,growth:1.41,life:40000,power:5000000000},
-    {name:"渡劫",baseQi:65000000000000,growth:1.42,life:100000,power:65000000000},{name:"真仙",baseQi:2000000000000000,growth:1.44,life:999999,power:850000000000}
-];
-const subNames=["一層","二層","三層","四層","五層","六層","七層","八層","九層","大圓滿"];
-const equipCatalog=[
-    {id:'w1',slot:'weapon',name:'青鋼法劍',baseStat:60,price:90,effType:'crit',effVal:.05,effDesc:'暴擊率 +5%'},
-    {id:'w2',slot:'weapon',name:'赤銅重刀',baseStat:110,price:180,effType:'powerPct',effVal:.04,effDesc:'總戰力 +4%'},
-    {id:'w3',slot:'weapon',name:'寒鐵長槍',baseStat:220,price:350,effType:'critDmg',effVal:.25,effDesc:'暴擊傷害 +25%'},
-    {id:'w4',slot:'weapon',name:'紫電青霜劍',baseStat:450,price:650,effType:'crit',effVal:.08,effDesc:'暴擊率 +8%'},
-    {id:'w5',slot:'weapon',name:'烈陽焚天戟',baseStat:850,price:1200,effType:'powerPct',effVal:.07,effDesc:'總戰力 +7%'},
-    {id:'w6',slot:'weapon',name:'噬魂魔刃',baseStat:1500,price:2200,effType:'lifesteal',effVal:.12,effDesc:'戰鬥吸血 12%'},
-    {id:'w7',slot:'weapon',name:'玄冰神劍',baseStat:2600,price:3800,effType:'qiPct',effVal:.12,effDesc:'吐納速度 +12%'},
-    {id:'w8',slot:'weapon',name:'誅仙古劍',baseStat:4200,price:5200,effType:'crit',effVal:.12,effDesc:'暴擊率 +12%'},
-    {id:'w9',slot:'weapon',name:'戮仙神鋒',baseStat:6800,price:8500,effType:'critDmg',effVal:.45,effDesc:'暴擊傷害 +45%'},
-    {id:'w10',slot:'weapon',name:'陷仙魔劍',baseStat:11000,price:14000,effType:'lifesteal',effVal:.18,effDesc:'戰鬥吸血 18%'},
-    {id:'w11',slot:'weapon',name:'絕仙天劍',baseStat:18000,price:22000,effType:'powerPct',effVal:.12,effDesc:'總戰力 +12%'},
-    {id:'w12',slot:'weapon',name:'軒轅聖劍',baseStat:30000,price:36000,effType:'breakRate',effVal:3,effDesc:'突破率 +3%'},
-    {id:'w13',slot:'weapon',name:'盤古開天斧',baseStat:50000,price:60000,effType:'critDmg',effVal:.75,effDesc:'暴擊傷害 +75%'},
-    {id:'w14',slot:'weapon',name:'太極兩儀劍',baseStat:85000,price:100000,effType:'qiPct',effVal:.25,effDesc:'吐納速度 +25%'},
-    {id:'w15',slot:'weapon',name:'混沌弒神槍',baseStat:140000,price:170000,effType:'crit',effVal:.18,effDesc:'暴擊率 +18%'},
-    {id:'w16',slot:'weapon',name:'鴻蒙紫氣劍',baseStat:240000,price:290000,effType:'powerPct',effVal:.20,effDesc:'總戰力 +20%'},
-    {id:'w17',slot:'weapon',name:'造化滅世刀',baseStat:400000,price:480000,effType:'lifesteal',effVal:.25,effDesc:'戰鬥吸血 25%'},
-    {id:'w18',slot:'weapon',name:'天道裁決之劍',baseStat:700000,price:850000,effType:'breakRate',effVal:5,effDesc:'突破率 +5%'},
-    {id:'a1',slot:'armor',name:'流雲道袍',baseStat:50,price:85,effType:'qiPct',effVal:.08,effDesc:'吐納速度 +8%'},
-    {id:'a2',slot:'armor',name:'青竹軟甲',baseStat:95,price:160,effType:'herbPct',effVal:.15,effDesc:'靈草產量 +15%'},
-    {id:'a3',slot:'armor',name:'黑鐵戰衣',baseStat:190,price:320,effType:'hpPct',effVal:.15,effDesc:'戰鬥氣血 +15%'},
-    {id:'a4',slot:'armor',name:'玄武軟甲',baseStat:400,price:600,effType:'hpPct',effVal:.22,effDesc:'戰鬥氣血 +22%'},
-    {id:'a5',slot:'armor',name:'紫霞仙衣',baseStat:750,price:1100,effType:'qiPct',effVal:.15,effDesc:'吐納速度 +15%'},
-    {id:'a6',slot:'armor',name:'金絲鎖子甲',baseStat:1350,price:1950,effType:'salaryPct',effVal:.25,effDesc:'宗門俸祿 +25%'},
-    {id:'a7',slot:'armor',name:'冰蠶寶衣',baseStat:2400,price:3400,effType:'dualPct',effVal:.25,effDesc:'雙修效率 +25%'},
-    {id:'a8',slot:'armor',name:'麒麟戰鎧',baseStat:4000,price:5000,effType:'hpPct',effVal:.30,effDesc:'戰鬥氣血 +30%'},
-    {id:'a9',slot:'armor',name:'鳳凰羽衣',baseStat:6500,price:8000,effType:'breakRate',effVal:2,effDesc:'突破率 +2%'},
-    {id:'a10',slot:'armor',name:'九天玄女紗',baseStat:10500,price:13000,effType:'qiPct',effVal:.22,effDesc:'吐納速度 +22%'},
-    {id:'a11',slot:'armor',name:'不動明王甲',baseStat:17000,price:21000,effType:'hpPct',effVal:.45,effDesc:'戰鬥氣血 +45%'},
-    {id:'a12',slot:'armor',name:'星辰法袍',baseStat:28000,price:34000,effType:'offPct',effVal:.10,effDesc:'離線效率 +10%'},
-    {id:'a13',slot:'armor',name:'太乙清風袍',baseStat:46000,price:55000,effType:'qiPct',effVal:.30,effDesc:'吐納速度 +30%'},
-    {id:'a14',slot:'armor',name:'混沌玄黃甲',baseStat:78000,price:92000,effType:'hpPct',effVal:.60,effDesc:'戰鬥氣血 +60%'},
-    {id:'a15',slot:'armor',name:'鴻蒙無極衣',baseStat:130000,price:155000,effType:'breakRate',effVal:4,effDesc:'突破率 +4%'},
-    {id:'a16',slot:'armor',name:'大道永恆聖鎧',baseStat:220000,price:260000,effType:'powerPct',effVal:.18,effDesc:'總戰力 +18%'},
-    {id:'t1',slot:'treasure',name:'八卦銅鏡',baseStat:75,price:120,effType:'expLuck',effVal:.10,effDesc:'秘境尋寶率 +10%'},
-    {id:'t2',slot:'treasure',name:'聚靈玉佩',baseStat:140,price:240,effType:'qiPct',effVal:.10,effDesc:'吐納速度 +10%'},
-    {id:'t3',slot:'treasure',name:'神農藥鼎',baseStat:280,price:460,effType:'herbPct',effVal:.30,effDesc:'靈草產量 +30%'},
-    {id:'t4',slot:'treasure',name:'翻天印',baseStat:600,price:850,effType:'powerPct',effVal:.06,effDesc:'總戰力 +6%'},
-    {id:'t5',slot:'treasure',name:'定風珠',baseStat:1100,price:1600,effType:'breakRate',effVal:2,effDesc:'突破率 +2%'},
-    {id:'t6',slot:'treasure',name:'招財金蟾',baseStat:2000,price:2900,effType:'salaryPct',effVal:.40,effDesc:'宗門俸祿 +40%'},
-    {id:'t7',slot:'treasure',name:'紅線同心結',baseStat:3500,price:4800,effType:'dualPct',effVal:.40,effDesc:'雙修效率 +40%'},
-    {id:'t8',slot:'treasure',name:'東皇鐘殘片',baseStat:5500,price:7000,effType:'powerPct',effVal:.10,effDesc:'總戰力 +10%'},
-    {id:'t9',slot:'treasure',name:'煉妖壺',baseStat:9000,price:11500,effType:'towerRew',effVal:.25,effDesc:'鎮妖塔靈石 +25%'},
-    {id:'t10',slot:'treasure',name:'崑崙鏡',baseStat:15000,price:19000,effType:'offPct',effVal:.15,effDesc:'離線效率 +15%'},
-    {id:'t11',slot:'treasure',name:'伏羲琴',baseStat:25000,price:31000,effType:'qiPct',effVal:.28,effDesc:'吐納速度 +28%'},
-    {id:'t12',slot:'treasure',name:'女媧石',baseStat:42000,price:50000,effType:'breakRate',effVal:4,effDesc:'突破率 +4%'},
-    {id:'t13',slot:'treasure',name:'山河社稷圖',baseStat:70000,price:84000,effType:'herbPct',effVal:.80,effDesc:'靈草產量 +80%'},
-    {id:'t14',slot:'treasure',name:'太極圖',baseStat:115000,price:140000,effType:'qiPct',effVal:.35,effDesc:'吐納速度 +35%'},
-    {id:'t15',slot:'treasure',name:'混沌青蓮',baseStat:190000,price:230000,effType:'breakRate',effVal:6,effDesc:'突破率 +6%'},
-    {id:'t16',slot:'treasure',name:'造化玉碟',baseStat:320000,price:390000,effType:'allPct',effVal:.20,effDesc:'吐納與戰力各 +20%'}
-];
-const skillMeta=[
-    {id:'changchun',name:'《長春吐納訣》',price:0,qiLv:4,powLv:0,effType:'qiPct',effVal:.25,desc:'主修吐納 +25%，每重提升基礎吐納'},
-    {id:'qinglian',name:'《青蓮劍歌》',price:0,qiLv:0,powLv:35,effType:'powerPct',effVal:.25,desc:'主修戰力 +25%，每重提升海量戰力'},
-    {id:'jiuzhuan',name:'《九轉玄功》',price:450,qiLv:6,powLv:50,effType:'breakRate',effVal:3,desc:'主修靈氣/戰力各 +15%，突破率 +3%'},
-    {id:'zixia',name:'《紫霞神功》',price:250,qiLv:8,powLv:15,effType:'qiPct',effVal:.35,desc:'主修吐納 +35%，吸納朝陽紫氣'},
-    {id:'kuihua',name:'《辟邪劍譜》',price:300,qiLv:2,powLv:65,effType:'crit',effVal:.15,desc:'主修暴擊率 +15%，出手如電'},
-    {id:'beiming',name:'《北冥神功》',price:600,qiLv:12,powLv:25,effType:'qiPct',effVal:.45,desc:'主修吐納 +45%，納百川靈氣歸己'},
-    {id:'xixing',name:'《吸星大法》',price:850,qiLv:5,powLv:80,effType:'lifesteal',effVal:.20,desc:'主修戰鬥吸血 20%，戰力 +15%'},
-    {id:'shennong',name:'《神農百草經》',price:1100,qiLv:10,powLv:20,effType:'herbPct',effVal:.60,desc:'主修靈草產量 +60%，吐納 +20%'},
-    {id:'yinyang',name:'《陰陽和合經》',price:1500,qiLv:14,powLv:30,effType:'dualPct',effVal:.60,desc:'主修雙修效率 +60%，吐納 +25%'},
-    {id:'jingang',name:'《金剛不壞神功》',price:2200,qiLv:4,powLv:110,effType:'hpPct',effVal:.50,desc:'主修戰鬥氣血 +50%，戰力 +20%'},
-    {id:'tianji',name:'《天機推演錄》',price:3200,qiLv:16,powLv:40,effType:'breakRate',effVal:5,desc:'主修突破成功率 +5%，洞悉天機'},
-    {id:'taiqing',name:'《太清仙訣》',price:5000,qiLv:22,powLv:60,effType:'qiPct',effVal:.65,desc:'主修吐納 +65%，道法自然'},
-    {id:'yuqing',name:'《玉清元始經》',price:7500,qiLv:12,powLv:160,effType:'critDmg',effVal:.80,desc:'主修暴擊傷害 +80%，戰力 +25%'},
-    {id:'shangqing',name:'《上清靈寶訣》',price:11000,qiLv:18,powLv:140,effType:'crit',effVal:.22,desc:'主修暴擊率 +22%，殺伐無雙'},
-    {id:'xuanhuang',name:'《玄黃不滅體》',price:16000,qiLv:15,powLv:220,effType:'hpPct',effVal:.80,desc:'主修戰鬥氣血 +80%，戰力 +30%'},
-    {id:'xingchen',name:'《周天星斗大陣》',price:24000,qiLv:30,powLv:180,effType:'offPct',effVal:.20,desc:'主修離線收益 +20%，吐納 +50%'},
-    {id:'jiuyou',name:'《九幽冥帝錄》',price:36000,qiLv:25,powLv:300,effType:'lifesteal',effVal:.30,desc:'主修吸血 30%，戰力 +35%'},
-    {id:'hunyuan',name:'《混元無極道典》',price:55000,qiLv:40,powLv:350,effType:'breakRate',effVal:7,desc:'主修突破率 +7%，靈氣/戰力各 +30%'},
-    {id:'hongmeng',name:'《鴻蒙紫氣訣》',price:85000,qiLv:55,powLv:450,effType:'qiPct',effVal:1.00,desc:'主修自動吐納翻倍 (+100%)'},
-    {id:'zaohua',name:'《造化天書》',price:150000,qiLv:70,powLv:600,effType:'breakRate',effVal:10,desc:'主修突破率 +10%，靈氣/戰力各 +50%'}
-];
-const petMeta=[
-    {id:'fox',name:'🦊 九尾靈狐',baseCost:150,desc:'每級吐納 +8%，雙修 +10%'},
-    {id:'turtle',name:'🐢 玄武神龜',baseCost:220,desc:'每級氣血 +12%，戰力 +5%'},
-    {id:'roc',name:'🦅 金翅大鵬',baseCost:350,desc:'每級暴擊 +2%，尋寶 +5%'},
-    {id:'dragon',name:'🐉 應龍幼崽',baseCost:600,desc:'每級全屬性 +6%，突破 +1%'}
-];
-const partnerMeta=[
-    {id:'su',name:'🌸 蘇清雪（冰靈根仙子）',cost:200,dualMult:.80,desc:'雙修吐納 +80%，全體道侶好感成長 +50%'},
-    {id:'lin',name:'🍃 林婉兒（藥王谷聖女）',cost:200,dualMult:.60,desc:'雙修吐納 +60%，靈藥園產量永久 +50%'},
-    {id:'ye',name:'🌙 夜琉璃（合歡宗妖女）',cost:300,dualMult:1.20,desc:'雙修吐納 +120%，自身好感吐納加成翻倍'},
-    {id:'qin',name:'🗡️ 秦紅棉（劍閣女劍仙）',cost:500,dualMult:.90,desc:'雙修吐納 +90%，結緣後總戰力永久 +15%'},
-    {id:'miao',name:'🔮 苗若蘭（天機閣神算）',cost:800,dualMult:.85,desc:'雙修吐納 +85%，結緣後破境率永久 +3%'},
-    {id:'bai',name:'🦊 白淺淺（青丘九尾狐）',cost:1200,dualMult:1.50,desc:'雙修吐納 +150%，所有雙修加成額外 +25%'},
-    {id:'leng',name:'❄️ 冷月心（廣寒宮聖女）',cost:2000,dualMult:1.10,desc:'雙修吐納 +110%，離線修煉收益 +15%'},
-    {id:'chi',name:'🔥 赤練仙子（焚天谷魔女）',cost:3500,dualMult:1.30,desc:'雙修吐納 +130%，暴擊 +10%、暴傷 +30%'},
-    {id:'feng',name:'👑 鳳九歌（大周女帝）',cost:6000,dualMult:1.40,desc:'雙修吐納 +140%，礦脈與宗門俸祿 +50%'},
-    {id:'long',name:'🐉 敖青衣（東海龍女）',cost:10000,dualMult:1.60,desc:'雙修吐納 +160%，氣血 +40%、吸血 +10%'},
-    {id:'xi',name:'🌟 曦和神女（太陽神族）',cost:18000,dualMult:1.80,desc:'雙修吐納 +180%，自動吐納與戰力各 +35%'},
-    {id:'nvwa',name:'🌌 雲霄娘娘（三宵仙子）',cost:30000,dualMult:2.20,desc:'雙修吐納 +220%，破境率 +5%、全屬性 +25%'}
-];
-const sectMeta={
-    qingyun:{name:'⚔️ 青雲劍宗',baseSal:45,desc:'戰力 +18%，暴擊 +5%，基礎俸祿 45'},
-    danxia:{name:'🔥 丹霞聖地',baseSal:32,desc:'靈草產出 ×1.6，煉製破境丹消耗減半(12🌿)'},
-    blood:{name:'🩸 幽冥魔教',baseSal:30,desc:'自動吐納 ×1.3，戰鬥吸血 +8%'},
-    tianyin:{name:'🎵 天音仙閣',baseSal:35,desc:'陰陽雙修效率 +40%，道侶好感成長 +25%'},
-    wanfa:{name:'🔮 萬法陣宗',baseSal:35,desc:'自動吐納 +20%，離線修煉效率 +15%'},
-    shenbing:{name:'🔨 神兵山莊',baseSal:40,desc:'裝備戰力加成 +25%，暴擊傷害 +25%'},
-    jingang:{name:'🪷 大雷音寺',baseSal:32,desc:'戰鬥氣血 +40%，突破成功率 +2%'},
-    tianji:{name:'☯️ 天機星宮',baseSal:38,desc:'突破成功率 +4%，秘境尋寶機率 +15%'},
-    yaohuang:{name:'🐺 萬妖皇庭',baseSal:35,desc:'靈寵全屬性加成 +35%，綜合戰力 +12%'},
-    taishang:{name:'🌌 太上忘情宮',baseSal:50,desc:'自動吐納與總戰力各 +22%，基礎俸祿 50'}
+const DB = {
+  realms: [
+    {id:0,name:"練氣",baseQi:4000,qiMult:1.22,age:180,basePow:25,peakMult:1.25,btRate:0.95},
+    {id:1,name:"築基",baseQi:35000,qiMult:1.20,age:550,basePow:185,peakMult:1.25,btRate:0.82},
+    {id:2,name:"金丹",baseQi:250000,qiMult:1.18,age:1500,basePow:1400,peakMult:1.28,btRate:0.68},
+    {id:3,name:"元嬰",baseQi:1600000,qiMult:1.17,age:3600,basePow:11000,peakMult:1.30,btRate:0.55},
+    {id:4,name:"化神",baseQi:9200000,qiMult:1.16,age:7500,basePow:88000,peakMult:1.32,btRate:0.42},
+    {id:5,name:"煉虛",baseQi:48000000,qiMult:1.15,age:14000,basePow:720000,peakMult:1.35,btRate:0.30},
+    {id:6,name:"合體",baseQi:230000000,qiMult:1.14,age:22000,basePow:6000000,peakMult:1.38,btRate:0.20},
+    {id:7,name:"大乘",baseQi:1100000000,qiMult:1.13,age:32000,basePow:50000000,peakMult:1.40,btRate:0.10},
+    {id:8,name:"渡劫",baseQi:5200000000,qiMult:1.12,age:42000,basePow:430000000,peakMult:1.45,btRate:0.02},
+    {id:9,name:"真仙",baseQi:24000000000,qiMult:1.10,age:99999,basePow:3800000000,peakMult:1.50,btRate:0.01}
+  ],
+  roots: [
+    {id:"root_01",name:"五行偽雜靈根",w:24,qi:-0.05,age:0.08,desc:"吐納-5%・壽元+8%"},
+    {id:"root_02",name:"四系駁雜靈根",w:24,qi:0,bt:0.01,desc:"吐納+0%・突破率+1%"},
+    {id:"root_03",name:"三系下品靈根",w:20,qi:0.03,herb:0.03,desc:"吐納+3%・靈草+3%"},
+    {id:"root_04",name:"雙系中品真靈根",w:15,qi:0.06,pow:0.02,desc:"吐納+6%・全戰力+2%"},
+    {id:"root_05",name:"金系天靈根",w:3,qi:0.10,crit:0.02,desc:"吐納+10%・暴擊+2%"},
+    {id:"root_06",name:"木系天靈根",w:3,qi:0.10,alch:0.03,desc:"吐納+10%・煉丹+3%"},
+    {id:"root_07",name:"水系天靈根",w:3,qi:0.10,off:0.08,desc:"吐納+10%・離線+8%"},
+    {id:"root_08",name:"火系天靈根",w:3,qi:0.10,cdmg:0.08,desc:"吐納+10%・暴傷+8%"},
+    {id:"root_09",name:"土系天靈根",w:3,qi:0.10,ref:0.05,desc:"吐納+10%・反傷+5%"},
+    {id:"root_10",name:"風系變異靈根",w:0.5,qi:0.12,dodge:0.035,desc:"吐納+12%・閃避+3.5%"},
+    {id:"root_11",name:"雷系變異靈根",w:0.5,qi:0.12,crit:0.03,cdmg:0.12,desc:"吐納+12%・暴擊+3%・暴傷+12%"},
+    {id:"root_12",name:"冰系變異靈根",w:0.5,qi:0.12,ref:0.06,desc:"吐納+12%・反傷+6%"},
+    {id:"root_13",name:"暗煞變異靈根",w:0.5,qi:0.12,ls:0.025,desc:"吐納+12%・吸血+2.5%"}
+  ],
+  origins: [
+    {id:"orig_01",name:"山村堅毅孤兒",stone:50,herb:20,bt:0.015,desc:"50靈石+20靈草・突破+1.5%"},
+    {id:"orig_02",name:"回春堂藥鋪學徒",stone:20,herb:50,alch:0.03,herbB:0.05,desc:"50靈草+種子・煉丹+3%・採草+5%"},
+    {id:"orig_03",name:"落魄劍修世家",stone:100,eq:"eq_04",pow:0.03,crit:0.02,desc:"青鋒劍+100靈石・戰力+3%・暴擊+2%"},
+    {id:"orig_04",name:"清風觀小道童",stone:80,qi:0.04,off:0.05,desc:"80靈石+破境丹・吐納+4%・離線+5%"},
+    {id:"orig_05",name:"萬寶商號少東",stone:300,eq:"eq_71",stoneB:0.05,desc:"300靈石+聚寶盆・靈石掉落+5%"},
+    {id:"orig_06",name:"深山老獵戶之子",stone:120,eq:"eq_41",dodge:0.03,desc:"野豬甲+120靈石・閃避+3%"},
+    {id:"orig_07",name:"雲遊說書人書童",stone:120,contrib:150,desc:"120靈石+150貢獻・宗門貢獻+8%"},
+    {id:"orig_08",name:"百花谷採花花匠",stone:80,eq:"eq_68",dual:0.06,desc:"同心結+80靈石・雙修+6%"},
+    {id:"orig_09",name:"山野馴獸牧童",stone:100,pet:"pet_01",petB:0.08,desc:"錦毛鼠+100靈石・靈寵戰力+8%"},
+    {id:"orig_10",name:"邊陲鐵匠鋪學徒",stone:90,forgeMat:3,desc:"90靈石+3強化石・強化效果+6%"},
+    {id:"orig_11",name:"古寺掃地小沙彌",stone:100,ref:0.06,desc:"100靈石・反傷+6%"},
+    {id:"orig_12",name:"亂葬崗拾荒少年",stone:80,eq:"eq_15",ls:0.02,desc:"飲血匕+80靈石・吸血+2%"}
+  ]
 };
-const sectPromoteReqs=[
-    {rank:"外門弟子",contrib:0,reqMajor:0,taxMult:1.0,auraMult:.5,enemyName:"",enemyPower:0},
-    {rank:"內門弟子",contrib:150,reqMajor:1,taxMult:1.5,auraMult:.7,enemyName:"內門大師兄·趙無極",enemyPower:2200},
-    {rank:"真傳弟子",contrib:500,reqMajor:2,taxMult:2.2,auraMult:.9,enemyName:"真傳首席·林清風",enemyPower:28000},
-    {rank:"執法堂主",contrib:1500,reqMajor:3,taxMult:3.2,auraMult:1.0,enemyName:"執法副座·玄冥子",enemyPower:350000},
-    {rank:"傳功長老",contrib:3500,reqMajor:4,taxMult:4.5,auraMult:1.2,enemyName:"傳功首座·天樞真人",enemyPower:4200000},
-    {rank:"太上長老",contrib:8000,reqMajor:5,taxMult:6.5,auraMult:1.5,enemyName:"鎮派太上·蒼穹老祖",enemyPower:50000000},
-    {rank:"鎮派掌教",contrib:20000,reqMajor:6,taxMult:10.0,auraMult:2.0,enemyName:"前任掌教·無極仙尊",enemyPower:650000000}
+// === 1. 獨立資料庫：神兵裝備庫 (完整78件) ===
+DB.equipments = [
+  {id:"eq_01",name:"桃木劍",slot:"weapon",eff:"none",val:0,r:0,pow:1,price:0},
+  {id:"eq_02",name:"粗布道袍",slot:"armor",eff:"none",val:0,r:0,pow:1,price:0},
+  {id:"eq_03",name:"開光護身符",slot:"relic",eff:"none",val:0,r:0,pow:1,price:0},
+  {id:"eq_04",name:"青鋒劍",slot:"weapon",eff:"crit",val:0.04,r:0,pow:3,price:80},
+  {id:"eq_05",name:"赤炎斬靈刀",slot:"weapon",eff:"crit",val:0.06,r:1,pow:24,price:650},
+  {id:"eq_06",name:"紫電青霜劍",slot:"weapon",eff:"crit",val:0.08,r:2,pow:180,price:5500},
+  {id:"eq_07",name:"破軍龍吟槍",slot:"weapon",eff:"crit",val:0.10,r:3,pow:1400,price:48000},
+  {id:"eq_08",name:"七殺星隕劍",slot:"weapon",eff:"crit",val:0.12,r:5,pow:95000,price:3200000},
+  {id:"eq_09",name:"太虛斬仙刃",slot:"weapon",eff:"crit",val:0.15,r:7,pow:6800000,price:220000000},
+  {id:"eq_10",name:"誅仙四劍·戮仙",slot:"weapon",eff:"crit",val:0.18,r:9,pow:520000000,price:18000000000},
+  {id:"eq_11",name:"重鐵開山斧",slot:"weapon",eff:"critDmg",val:0.15,r:0,pow:4,price:100},
+  {id:"eq_12",name:"霸王裂地錘",slot:"weapon",eff:"critDmg",val:0.25,r:2,pow:210,price:6500},
+  {id:"eq_13",name:"焚天滅世戟",slot:"weapon",eff:"critDmg",val:0.35,r:5,pow:105000,price:3600000},
+  {id:"eq_14",name:"開天盤古斧",slot:"weapon",eff:"critDmg",val:0.50,r:8,pow:58000000,price:1900000000},
+  {id:"eq_15",name:"飲血短匕",slot:"weapon",eff:"lifesteal",val:0.05,r:0,pow:3,price:90},
+  {id:"eq_16",name:"嗜血魔劍",slot:"weapon",eff:"lifesteal",val:0.08,r:2,pow:190,price:6000},
+  {id:"eq_17",name:"修羅血飲刀",slot:"weapon",eff:"lifesteal",val:0.11,r:5,pow:98000,price:3400000},
+  {id:"eq_18",name:"冥河血海幡",slot:"weapon",eff:"lifesteal",val:0.15,r:8,pow:55000000,price:1800000000},
+  {id:"eq_19",name:"疾風柳葉刀",slot:"weapon",eff:"dodge",val:0.04,r:1,pow:21,price:600},
+  {id:"eq_20",name:"無影追風劍",slot:"weapon",eff:"dodge",val:0.07,r:4,pow:11500,price:380000},
+  {id:"eq_21",name:"虛空穿梭刃",slot:"weapon",eff:"dodge",val:0.10,r:7,pow:6500000,price:210000000},
+  {id:"eq_22",name:"玄龜重盾劍",slot:"weapon",eff:"reflect",val:0.08,r:1,pow:25,price:700},
+  {id:"eq_23",name:"金剛伏魔杵",slot:"weapon",eff:"reflect",val:0.12,r:4,pow:13000,price:420000},
+  {id:"eq_24",name:"青木養氣劍",slot:"weapon",eff:"qiBonus",val:0.10,r:0,pow:2,price:120},
+  {id:"eq_25",name:"靈泉碧玉簫",slot:"weapon",eff:"qiBonus",val:0.18,r:3,pow:1300,price:45000},
+  {id:"eq_26",name:"造化青蓮劍",slot:"weapon",eff:"qiBonus",val:0.28,r:6,pow:820000,price:28000000},
+  {id:"eq_27",name:"合歡桃花扇",slot:"weapon",eff:"dualBonus",val:0.15,r:1,pow:20,price:700},
+  {id:"eq_28",name:"比翼雙飛劍",slot:"weapon",eff:"dualBonus",val:0.25,r:4,pow:11000,price:380000},
+  {id:"eq_29",name:"流雲輕甲",slot:"armor",eff:"crit",val:0.03,r:1,pow:20,price:580},
+  {id:"eq_30",name:"天狼獵魂袍",slot:"armor",eff:"crit",val:0.06,r:4,pow:11000,price:360000},
+  {id:"eq_31",name:"修羅血戰鎧",slot:"armor",eff:"crit",val:0.09,r:7,pow:6200000,price:200000000},
+  {id:"eq_32",name:"赤血戰紋甲",slot:"armor",eff:"critDmg",val:0.20,r:2,pow:175,price:5500},
+  {id:"eq_33",name:"焚寂炎龍鎧",slot:"armor",eff:"critDmg",val:0.35,r:6,pow:780000,price:26000000},
+  {id:"eq_34",name:"血蠶絲軟甲",slot:"armor",eff:"lifesteal",val:0.06,r:1,pow:22,price:620},
+  {id:"eq_35",name:"幽冥鬼王袍",slot:"armor",eff:"lifesteal",val:0.09,r:4,pow:12000,price:400000},
+  {id:"eq_36",name:"不死血魔鎧",slot:"armor",eff:"lifesteal",val:0.13,r:7,pow:6400000,price:210000000},
+  {id:"eq_37",name:"御風道袍",slot:"armor",eff:"dodge",val:0.05,r:0,pow:3,price:85},
+  {id:"eq_38",name:"幻影迷蹤衣",slot:"armor",eff:"dodge",val:0.08,r:2,pow:185,price:5800},
+  {id:"eq_39",name:"九天玄女霓裳",slot:"armor",eff:"dodge",val:0.11,r:5,pow:92000,price:3100000},
+  {id:"eq_40",name:"太虛遁空甲",slot:"armor",eff:"dodge",val:0.14,r:8,pow:54000000,price:1750000000},
+  {id:"eq_41",name:"硬皮野豬甲",slot:"armor",eff:"reflect",val:0.08,r:0,pow:4,price:95},
+  {id:"eq_42",name:"玄武鎮海鎧",slot:"armor",eff:"reflect",val:0.12,r:2,pow:200,price:6200},
+  {id:"eq_43",name:"不滅金身戰甲",slot:"armor",eff:"reflect",val:0.16,r:5,pow:102000,price:3500000},
+  {id:"eq_44",name:"混沌玄黃塔衣",slot:"armor",eff:"reflect",val:0.22,r:8,pow:56000000,price:1850000000},
+  {id:"eq_45",name:"聚靈道袍",slot:"armor",eff:"qiBonus",val:0.12,r:1,pow:18,price:750},
+  {id:"eq_46",name:"周天星辰法衣",slot:"armor",eff:"qiBonus",val:0.22,r:4,pow:10500,price:360000},
+  {id:"eq_47",name:"混沌道祖袍",slot:"armor",eff:"qiBonus",val:0.35,r:7,pow:6000000,price:200000000},
+  {id:"eq_48",name:"紅塵戀心衣",slot:"armor",eff:"dualBonus",val:0.18,r:2,pow:165,price:6400},
+  {id:"eq_49",name:"鳳冠霞帔仙裳",slot:"armor",eff:"dualBonus",val:0.30,r:5,pow:90000,price:3100000},
+  {id:"eq_50",name:"萬寶流光袍",slot:"armor",eff:"stoneBonus",val:0.20,r:3,pow:1350,price:48000},
+  {id:"eq_51",name:"天財金絲甲",slot:"armor",eff:"stoneBonus",val:0.32,r:6,pow:760000,price:26000000},
+  {id:"eq_52",name:"鴻蒙紫氣道袍",slot:"armor",eff:"allStat",val:0.08,r:7,pow:7200000,price:240000000},
+  {id:"eq_53",name:"荒古不滅神衣",slot:"armor",eff:"allStat",val:0.20,r:9,pow:500000000,price:17000000000},
+  {id:"eq_54",name:"星辰破曉環",slot:"relic",eff:"crit",val:0.05,r:2,pow:160,price:5000},
+  {id:"eq_55",name:"天機鎖魂鏡",slot:"relic",eff:"crit",val:0.08,r:5,pow:88000,price:3000000},
+  {id:"eq_56",name:"射日神弓",slot:"relic",eff:"crit",val:0.12,r:8,pow:52000000,price:1700000000},
+  {id:"eq_57",name:"離火神爐",slot:"relic",eff:"critDmg",val:0.25,r:3,pow:1300,price:45000},
+  {id:"eq_58",name:"九龍神火罩",slot:"relic",eff:"critDmg",val:0.45,r:7,pow:6600000,price:220000000},
+  {id:"eq_59",name:"攝魂血玉葫",slot:"relic",eff:"lifesteal",val:0.07,r:2,pow:170,price:5400},
+  {id:"eq_60",name:"萬魂血蓮台",slot:"relic",eff:"lifesteal",val:0.12,r:6,pow:750000,price:25000000},
+  {id:"eq_61",name:"清風靈羽扇",slot:"relic",eff:"dodge",val:0.06,r:1,pow:19,price:550},
+  {id:"eq_62",name:"千里縮地符",slot:"relic",eff:"dodge",val:0.10,r:5,pow:86000,price:2900000},
+  {id:"eq_63",name:"玄鐵反震鏡",slot:"relic",eff:"reflect",val:0.10,r:1,pow:20,price:580},
+  {id:"eq_64",name:"乾坤陰陽盾",slot:"relic",eff:"reflect",val:0.15,r:4,pow:11500,price:390000},
+  {id:"eq_65",name:"聚氣玉佩",slot:"relic",eff:"qiBonus",val:0.10,r:0,pow:2,price:110},
+  {id:"eq_66",name:"小聚靈陣盤",slot:"relic",eff:"qiBonus",val:0.20,r:3,pow:1250,price:42000},
+  {id:"eq_67",name:"先天靈脈珠",slot:"relic",eff:"qiBonus",val:0.32,r:6,pow:720000,price:24000000},
+  {id:"eq_68",name:"同心連理結",slot:"relic",eff:"dualBonus",val:0.15,r:0,pow:2,price:100},
+  {id:"eq_69",name:"三生石靈印",slot:"relic",eff:"dualBonus",val:0.25,r:4,pow:10800,price:370000},
+  {id:"eq_70",name:"月老紅線梭",slot:"relic",eff:"dualBonus",val:0.40,r:7,pow:6100000,price:200000000},
+  {id:"eq_71",name:"聚寶盆",slot:"relic",eff:"stoneBonus",val:0.15,r:0,pow:2,price:130},
+  {id:"eq_72",name:"招財金蟾印",slot:"relic",eff:"stoneBonus",val:0.25,r:3,pow:1300,price:45000},
+  {id:"eq_73",name:"落寶金錢",slot:"relic",eff:"stoneBonus",val:0.40,r:6,pow:740000,price:25000000},
+  {id:"eq_74",name:"點金破陣旗",slot:"relic",eff:"stoneBonus",val:0.55,r:8,pow:50000000,price:1650000000},
+  {id:"eq_75",name:"軒轅聖道印",slot:"relic",eff:"allStat",val:0.08,r:6,pow:820000,price:28000000},
+  {id:"eq_76",name:"造化玉牒殘片",slot:"relic",eff:"allStat",val:0.12,r:7,pow:7000000,price:235000000},
+  {id:"eq_77",name:"盤古開天幡",slot:"relic",eff:"allStat",val:0.18,r:8,pow:58000000,price:1900000000},
+  {id:"eq_78",name:"混沌至寶·太極圖",slot:"relic",eff:"allStat",val:0.25,r:9,pow:520000000,price:18000000000}
 ];
-const sectComps=[
-    {id:'c1',name:'⚔️ 宗門外門小比',cdMax:60,powMult:.85,contrib:80,rewText:'+80貢獻 / 靈石',fn:()=>{state.stones+=Math.floor(100*Math.pow(1.4,state.majorIdx));}},
-    {id:'c2',name:'🔥 七脈會武大比',cdMax:120,powMult:1.05,contrib:250,rewText:'+250貢獻 / +2🔩 / +1📜',fn:()=>{state.iron+=2;state.pages+=1;}},
-    {id:'c3',name:'👑 仙門問道大典',cdMax:180,powMult:1.25,contrib:600,rewText:'+600貢獻 / +1💊 / +3💕',fn:()=>{state.pills+=1;state.love+=3;}}
+// === 2. 獨立資料庫：絕世功法庫 (完整25本) ===
+DB.skills = [
+  {id:"sk_01",name:"基礎納氣吐納訣",type:"active",eff:"qiBonus",r:0,req:null,perR:8,max:80,b:0.06,inc:0.005,res:0.12,cost:300,mult:1.32},
+  {id:"sk_02",name:"入門強身鍛體訣",type:"active",eff:"allStat",r:0,req:null,perR:7,max:70,b:0.04,inc:0.003,res:0.07,cost:350,mult:1.34},
+  {id:"sk_03",name:"弱點識破暴擊訣",type:"active",eff:"crit",r:0,req:null,perR:6,max:60,b:0.05,inc:0.004,res:0.08,cost:400,mult:1.36},
+  {id:"sk_04",name:"睡夢閉關掛機功",type:"active",eff:"offlineBonus",r:1,req:["sk_01",8],perR:6,max:54,b:0.20,inc:0.025,res:0.35,cost:2200,mult:1.42},
+  {id:"sk_05",name:"無堅不摧破甲勁",type:"active",eff:"armorBreak",r:1,req:["sk_02",7],perR:5,max:45,b:0.08,inc:0.01,res:0.15,cost:2600,mult:1.44},
+  {id:"sk_06",name:"天道護體破境錄",type:"active",eff:"btBonus",r:2,req:["sk_01",15],perR:3,max:24,b:0.03,inc:0.006,res:0.05,cost:18000,mult:1.68},
+  {id:"sk_07",name:"周天極速引靈術",type:"active",eff:"qiBonus",r:3,req:["sk_01",24],perR:5,max:35,b:0.25,inc:0.017,res:0.22,cost:95000,mult:1.58},
+  {id:"sk_08",name:"滅世狂暴重傷訣",type:"active",eff:"critDmg",r:3,req:["sk_03",18],perR:4,max:28,b:0.30,inc:0.045,res:0.40,cost:110000,mult:1.65},
+  {id:"sk_09",name:"清心鎮魔穩境訣",type:"active",eff:"failReduce",r:4,req:["sk_06",6],perR:3,max:18,b:0.18,inc:0.03,res:0.20,cost:520000,mult:1.75},
+  {id:"sk_10",name:"無上戰神增幅功",type:"active",eff:"allStat",r:5,req:["sk_02",35],perR:4,max:20,b:0.15,inc:0.018,res:0.15,cost:3200000,mult:1.85},
+  {id:"sk_11",name:"鴻蒙紫氣造化經",type:"active",eff:"qiBonus",r:7,req:["sk_07",20],perR:4,max:12,b:0.50,inc:0.08,res:0.35,cost:120000000,mult:2.15},
+  {id:"sk_12",name:"混沌開天帝尊訣",type:"active",eff:"allStat",r:8,req:["sk_10",12],perR:3,max:6,b:0.35,inc:0.10,res:0.25,cost:850000000,mult:2.45},
+  {id:"sk_13",name:"聚寶招財掠奪訣",type:"passive",eff:"stoneBonus",r:0,req:null,perR:7,max:70,b:0.04,inc:0.0045,cost:320,mult:1.34},
+  {id:"sk_14",name:"神農百草採藥術",type:"passive",eff:"herbBonus",r:0,req:null,perR:6,max:60,b:0.05,inc:0.0055,cost:320,mult:1.35},
+  {id:"sk_15",name:"嗜血奪命吸魂經",type:"passive",eff:"lifesteal",r:0,req:null,perR:6,max:60,b:0.01,inc:0.00085,cost:360,mult:1.36},
+  {id:"sk_16",name:"御風閃避幻影步",type:"passive",eff:"dodge",r:1,req:null,perR:5,max:45,b:0.008,inc:0.0009,cost:2000,mult:1.40},
+  {id:"sk_17",name:"龜息延年長壽功",type:"passive",eff:"ageBonus",r:1,req:null,perR:5,max:45,b:0.04,inc:0.006,cost:2400,mult:1.42},
+  {id:"sk_18",name:"戰場回春療傷訣",type:"passive",eff:"regen",r:2,req:["sk_15",12],perR:5,max:40,b:0.008,inc:0.0008,cost:14000,mult:1.50},
+  {id:"sk_19",name:"玄龜反震護體功",type:"passive",eff:"reflect",r:2,req:null,perR:5,max:40,b:0.02,inc:0.0025,cost:16000,mult:1.52},
+  {id:"sk_20",name:"陰陽雙修增元功",type:"passive",eff:"dualBonus",r:3,req:null,perR:4,max:28,b:0.08,inc:0.012,cost:95000,mult:1.62},
+  {id:"sk_21",name:"神火煉丹提純訣",type:"passive",eff:"alchemyBonus",r:4,req:["sk_14",24],perR:4,max:24,b:0.03,inc:0.006,cost:480000,mult:1.74},
+  {id:"sk_22",name:"紅線情緣同心訣",type:"passive",eff:"bondBonus",r:5,req:["sk_20",8],perR:4,max:20,b:0.07,inc:0.013,cost:2800000,mult:1.85},
+  {id:"sk_23",name:"洞府靈脈聚氣陣",type:"passive",eff:"homeBonus",r:6,req:["sk_14",36],perR:4,max:16,b:0.08,inc:0.019,cost:18000000,mult:1.98},
+  {id:"sk_24",name:"仙尊統御徵稅令",type:"passive",eff:"sectBonus",r:7,req:["sk_13",49],perR:3,max:9,b:0.10,inc:0.034,cost:110000000,mult:2.15},
+  {id:"sk_25",name:"太上無極飛升氣運訣",type:"passive",eff:"allLuck",r:9,req:["sk_17",45],perR:3,max:3,b:0.08,inc:0.04,cost:3500000000,mult:2.50}
 ];
-const sectTasks=[
-    {id:'t1',name:'【入門】靈田除蟲',reqPower:0,cdMax:10,contrib:15,rewText:'+15貢獻 / +15🌿',fn:()=>{state.herbs+=15;}},
-    {id:'t2',name:'【入門】山門巡邏',reqPower:200,cdMax:12,contrib:25,rewText:'+25貢獻 / +30💎',fn:()=>{state.stones+=30;}},
-    {id:'t3',name:'【初階】採集靈礦',reqPower:600,cdMax:15,contrib:40,rewText:'+40貢獻 / +1🔩 / +40💎',fn:()=>{state.iron+=1;state.stones+=40;}},
-    {id:'t4',name:'【初階】護送商隊',reqPower:1500,cdMax:20,contrib:65,rewText:'+65貢獻 / +90💎',fn:()=>{state.stones+=90;}},
-    {id:'t5',name:'【中階】煉丹試藥',reqPower:5000,cdMax:25,contrib:100,rewText:'+100貢獻 / +80🌿 / +1💊',fn:()=>{state.herbs+=80;state.pills+=1;}},
-    {id:'t6',name:'【中階】清剿魔修',reqPower:15000,cdMax:30,contrib:150,rewText:'+150貢獻 / +1📜 / +250💎',fn:()=>{state.pages+=1;state.stones+=250;}},
-    {id:'t7',name:'【高階】鎮壓妖獸潮',reqPower:60000,cdMax:40,contrib:240,rewText:'+240貢獻 / +3🔩 / +600💎',fn:()=>{state.iron+=3;state.stones+=600;}},
-    {id:'t8',name:'【高階】護送仙子遊歷',reqPower:250000,cdMax:45,contrib:350,rewText:'+350貢獻 / +3💕 / +1200💎',fn:()=>{state.love+=3;state.stones+=1200;}},
-    {id:'t9',name:'【絕頂】探索上古禁地',reqPower:1200000,cdMax:55,contrib:520,rewText:'+520貢獻 / +2📜 / +3500💎',fn:()=>{state.pages+=2;state.stones+=3500;}},
-    {id:'t10',name:'【絕頂】誅殺魔道巨擘',reqPower:8000000,cdMax:65,contrib:800,rewText:'+800貢獻 / +2💊 / +1萬💎',fn:()=>{state.pills+=2;state.stones+=10000;}},
-    {id:'t11',name:'【仙域】跨界征戰',reqPower:80000000,cdMax:80,contrib:1300,rewText:'+1300貢獻 / +5🔩 / +5💕 / +3.5萬💎',fn:()=>{state.iron+=5;state.love+=5;state.stones+=35000;}},
-    {id:'t12',name:'【仙域】鎮壓域外天魔',reqPower:1000000000,cdMax:100,contrib:2200,rewText:'+2200貢獻 / +5📜 / +3💊 / +15萬💎',fn:()=>{state.pages+=5;state.pills+=3;state.stones+=150000;}}
+// === 3. 獨立資料庫：洞府建築庫 (完整8座) ===
+DB.buildings = [
+  {id:"bld_01",name:"聚靈法陣",r:0,perR:6,max:60,b:1.0,inc:0.8,cost:120,mult:1.42,desc:"每秒自動吐納靈氣"},
+  {id:"bld_02",name:"地底靈石礦脈",r:0,perR:6,max:60,b:1.0,inc:1.5,cost:180,mult:1.45,desc:"每秒自動產出靈石"},
+  {id:"bld_03",name:"本命靈藥園",r:0,perR:5,max:50,b:0.1,inc:0.05,cost:150,mult:1.40,desc:"自動採草並解鎖靈田格數(每6級+1格)"},
+  {id:"bld_04",name:"地火煉丹房",r:0,perR:4,max:40,b:0.02,inc:0.01,cost:250,mult:1.46,desc:"提升煉丹成功率與解鎖高階丹方"},
+  {id:"bld_05",name:"神兵煉器閣",r:1,perR:5,max:45,b:0.02,inc:0.011,cost:800,mult:1.48,desc:"放大裝備強化戰力加成"},
+  {id:"bld_06",name:"萬獸馴靈苑",r:1,perR:5,max:45,b:0.05,inc:0.025,cost:1000,mult:1.48,desc:"放大出戰靈寵戰力"},
+  {id:"bld_07",name:"悟道靜心室",r:2,perR:5,max:40,b:0.01,inc:0.004,cost:5500,mult:1.52,desc:"降低功法升級靈石消耗"},
+  {id:"bld_08",name:"仙侶同心居",r:2,perR:4,max:32,b:0.02,inc:0.008,cost:7500,mult:1.55,desc:"縮短雙修冷卻並放大道侶光環"}
 ];
-const worldMaps=[
-    {id:'map1',name:'🌲 青牛鎮後山',reqPower:0,cost:20,fightRate:0,qiLoss:0,enemyName:'',enemyPower:0,desc:'和平安全：靈石、靈草+10',
-     winFn:()=>{const s=25+Math.floor(Math.random()*20);state.stones+=s;state.herbs+=10;return `+${s}💎、+10🌿`;}},
-    {id:'map2',name:'🌿 百草藥王谷',reqPower:500,cost:60,fightRate:.15,qiLoss:.15,enemyName:'守護靈猿',enemyPower:650,desc:'遇敵15%(敗扣15%修為)：靈草+45、低機率破境丹',
-     winFn:()=>{state.herbs+=45;if(Math.random()<.35){state.pills++;return '+45🌿、+1💊破境丹';}state.stones+=80;return '+45🌿、+80💎';}},
-    {id:'map3',name:'🔥 炎魔黑鐵礦',reqPower:2500,cost:180,fightRate:.30,qiLoss:.20,enemyName:'地火炎魔',enemyPower:3200,desc:'遇敵30%(敗扣20%修為)：精鐵+3、靈石+260',
-     winFn:()=>{state.iron+=3;state.stones+=260;return '+3🔩精鐵、+260💎';}},
-    {id:'map4',name:'❄️ 北冥極寒冰原',reqPower:12000,cost:500,fightRate:.35,qiLoss:.20,enemyName:'冰霜巨龍',enemyPower:15500,desc:'遇敵35%(敗扣20%修為)：殘頁+2、海量修為',
-     winFn:()=>{const q=getQiRate()*12;state.pages+=2;state.qi=Math.min(getRealmInfo().maxQi,state.qi+q);return `+2📜殘頁、+${fmt(q)}修為`;}},
-    {id:'map5',name:'🌸 桃花瘴氣林',reqPower:60000,cost:1400,fightRate:.25,qiLoss:.25,enemyName:'幻境心魔',enemyPower:75000,desc:'遇敵25%(敗扣25%修為)：信物+6、靈草+180',
-     winFn:()=>{state.love+=6;state.herbs+=180;return '+6💕信物、+180🌿';}},
-    {id:'map6',name:'⚔️ 萬劍古戰場',reqPower:300000,cost:4000,fightRate:.50,qiLoss:.25,enemyName:'上古劍靈',enemyPower:380000,desc:'遇敵50%(敗扣25%修為)：精鐵+6、殘頁+3、靈石+5500',
-     winFn:()=>{state.iron+=6;state.pages+=3;state.stones+=5500;return '+6🔩、+3📜、+5500💎';}},
-    {id:'map7',name:'🩸 幽冥鬼蜮',reqPower:1500000,cost:12000,fightRate:.60,qiLoss:.30,enemyName:'九幽鬼王',enemyPower:1900000,desc:'遇敵60%(敗扣30%修為)：破境丹+1、殘頁+4、信物+8',
-     winFn:()=>{state.pills+=1;state.pages+=4;state.love+=8;return '+1💊、+4📜、+8💕';}},
-    {id:'map8',name:'🐉 東海歸墟龍宮',reqPower:8000000,cost:35000,fightRate:.65,qiLoss:.30,enemyName:'太古龍魂',enemyPower:10500000,desc:'遇敵65%(敗扣30%修為)：靈石+5.5萬、精鐵+10、破境丹+1',
-     winFn:()=>{state.stones+=55000;state.iron+=10;state.pills+=1;return '+5.5萬💎、+10🔩、+1💊';}},
-    {id:'map9',name:'⚡ 九重天雷劫池',reqPower:50000000,cost:100000,fightRate:.75,qiLoss:.35,enemyName:'雷劫化身',enemyPower:65000000,desc:'遇敵75%(敗扣35%修為)：海量修為、破境丹+2、殘頁+6',
-     winFn:()=>{const q=getQiRate()*25;state.qi=Math.min(getRealmInfo().maxQi,state.qi+q);state.pills+=2;state.pages+=6;return `+${fmt(q)}修為、+2💊、+6📜`;}},
-    {id:'map10',name:'🌌 混沌鴻蒙海',reqPower:350000000,cost:300000,fightRate:.85,qiLoss:.40,enemyName:'混沌魔神',enemyPower:450000000,desc:'遇敵85%(敗扣40%修為)：破境丹+3、殘頁+8、精鐵+15、信物+12',
-     winFn:()=>{state.pills+=3;state.pages+=8;state.iron+=15;state.love+=12;return '+3💊、+8📜、+15🔩、+12💕';}}
+// === 4. 獨立資料庫：靈田種子庫 (完整10種) ===
+DB.seeds = [
+  {id:"seed_01",name:"凝氣草種子",r:0,cost:10,sec:60,herb:15,mat:null,desc:"1分鐘快熟・收成15靈草"},
+  {id:"seed_02",name:"聚靈花種子",r:0,cost:45,sec:300,herb:65,mat:"聚靈花",desc:"5分鐘・收65靈草+聚靈花"},
+  {id:"seed_03",name:"清心薄荷種",r:0,cost:120,sec:900,herb:180,mat:"清心草",desc:"15分鐘・收180靈草+清心草"},
+  {id:"seed_04",name:"洗髓竹種子",r:1,cost:280,sec:1800,herb:380,mat:"洗髓竹",desc:"30分鐘・收380靈草+洗髓竹"},
+  {id:"seed_05",name:"赤血龍紋果種",r:2,cost:1500,sec:3600,herb:1600,mat:"龍紋果",desc:"1小時・收1600靈草+龍紋果"},
+  {id:"seed_06",name:"九葉紫金芝種",r:3,cost:12000,sec:10800,herb:11000,mat:"紫金芝",desc:"3小時・收1.1萬靈草+紫金芝"},
+  {id:"seed_07",name:"太陰月華草種",r:4,cost:85000,sec:21600,herb:75000,mat:"月華草",desc:"6小時・收7.5萬靈草+月華草"},
+  {id:"seed_08",name:"太陽真火蓮種",r:5,cost:650000,sec:43200,herb:550000,mat:"真火蓮",desc:"12小時・收55萬靈草+真火蓮"},
+  {id:"seed_09",name:"悟道菩提樹種",r:7,cost:8500000,sec:64800,herb:6500000,mat:"菩提子",desc:"18小時・收650萬靈草+菩提子"},
+  {id:"seed_10",name:"混沌不死仙蓮種",r:8,cost:65000000,sec:86400,herb:50000000,mat:"不死仙蓮",desc:"24小時・收5000萬靈草+仙蓮"}
 ];
-const cityMeta=[
-    {id:'city1',name:'🏯 青牛邊陲鎮',basePower:800,tax:8,effType:'qiPct',effVal:.03,effDesc:'吐納 +3%'},
-    {id:'city2',name:'🏯 青雲坊市',basePower:3000,tax:18,effType:'qiPct',effVal:.05,effDesc:'吐納 +5%'},
-    {id:'city3',name:'🏯 落霞靈礦城',basePower:10000,tax:40,effType:'expLuck',effVal:.10,effDesc:'尋寶 +10%'},
-    {id:'city4',name:'🏯 百草丹城',basePower:28000,tax:85,effType:'herbPct',effVal:.15,effDesc:'靈草 +15%'},
-    {id:'city5',name:'🏯 萬妖黑水城',basePower:75000,tax:180,effType:'powerPct',effVal:.05,effDesc:'戰力 +5%'},
-    {id:'city6',name:'🏯 鑄劍神都',basePower:200000,tax:380,effType:'powerPct',effVal:.08,effDesc:'戰力 +8%'},
-    {id:'city7',name:'🏯 紅塵醉夢樓',basePower:550000,tax:800,effType:'dualPct',effVal:.25,effDesc:'雙修 +25%'},
-    {id:'city8',name:'🏯 幽冥鬼市',basePower:1500000,tax:1600,effType:'lifesteal',effVal:.08,effDesc:'吸血 +8%'},
-    {id:'city9',name:'🏯 天機聖城',basePower:4000000,tax:3200,effType:'breakRate',effVal:2,effDesc:'突破 +2%'},
-    {id:'city10',name:'🏯 廣寒玉京城',basePower:12000000,tax:6500,effType:'offPct',effVal:.15,effDesc:'離線 +15%'},
-    {id:'city11',name:'🏯 焚天炎帝城',basePower:35000000,tax:13000,effType:'crit',effVal:.08,effDesc:'暴擊 +8%'},
-    {id:'city12',name:'🏯 東海水晶宮',basePower:100000000,tax:26000,effType:'hpPct',effVal:.30,effDesc:'氣血 +30%'},
-    {id:'city13',name:'🏯 蓬萊仙島',basePower:300000000,tax:55000,effType:'qiPct',effVal:.18,effDesc:'吐納 +18%'},
-    {id:'city14',name:'🏯 崑崙瑤池宮',basePower:900000000,tax:120000,effType:'breakRate',effVal:3,effDesc:'突破 +3%'},
-    {id:'city15',name:'🏯 中央天帝城',basePower:3000000000,tax:300000,effType:'allPct',effVal:.20,effDesc:'全屬性 +20%'}
+// === 5. 獨立資料庫：地火煉丹配方庫 (完整15種) ===
+DB.pills = [
+  {id:"pill_01",name:"下品破境丹",r:0,bldLv:1,herb:30,mat:"聚靈花",matN:1,stone:30,sec:30,rate:0.85,eff:"bt",val:0.05,sell:90,desc:"突破率+5%(單次限1顆)"},
+  {id:"pill_02",name:"中品破境丹",r:1,bldLv:6,herb:150,mat:"洗髓竹",matN:2,stone:200,sec:120,rate:0.75,eff:"bt",val:0.10,sell:550,desc:"突破率+10%(單次限1顆)"},
+  {id:"pill_03",name:"上品破境丹",r:2,bldLv:11,herb:800,mat:"龍紋果",matN:2,mat2:"紫金芝",mat2N:1,stone:1500,sec:600,rate:0.65,eff:"bt",val:0.15,sell:12000,desc:"突破率+15%(單次限1顆)"},
+  {id:"pill_04",name:"清心鎮魔丹",r:0,bldLv:3,herb:50,mat:"清心草",matN:1,stone:80,sec:60,rate:0.85,eff:"clearDemon",val:1,sell:220,desc:"立即解除走火入魔狀態"},
+  {id:"pill_05",name:"凡俗淬體丹",r:0,bldLv:2,herb:40,mat:"清心草",matN:1,stone:40,sec:45,rate:0.85,eff:"pow",val:5,limitR:10,sell:120,desc:"永久基礎戰力+5(每境限10顆)"},
+  {id:"pill_06",name:"真元龍虎丹",r:1,bldLv:7,herb:200,mat:"洗髓竹",matN:1,stone:300,sec:180,rate:0.78,eff:"pow",val:45,limitR:10,sell:650,desc:"永久基礎戰力+45(每境限10顆)"},
+  {id:"pill_07",name:"金丹混元丹",r:2,bldLv:12,herb:1000,mat:"龍紋果",matN:1,stone:2000,sec:480,rate:0.70,eff:"pow",val:350,limitR:10,sell:3800,desc:"永久基礎戰力+350(每境限10顆)"},
+  {id:"pill_08",name:"元嬰紫府神丹",r:3,bldLv:16,herb:6000,mat:"紫金芝",matN:1,stone:15000,sec:900,rate:0.65,eff:"pow",val:2800,limitR:10,sell:25000,desc:"永久基礎戰力+2800(每境限10顆)"},
+  {id:"pill_09",name:"化神歸一仙丹",r:4,bldLv:20,herb:45000,mat:"月華草",matN:1,stone:120000,sec:1800,rate:0.60,eff:"pow",val:22000,limitR:10,sell:180000,desc:"永久基礎戰力+2.2萬(每境限10顆)"},
+  {id:"pill_10",name:"煉虛破界神丹",r:5,bldLv:24,herb:350000,mat:"真火蓮",matN:1,stone:950000,sec:3600,rate:0.55,eff:"pow",val:180000,limitR:10,sell:1400000,desc:"永久基礎戰力+18萬(每境限10顆)"},
+  {id:"pill_11",name:"大乘造化道丹",r:7,bldLv:30,herb:3500000,mat:"菩提子",matN:1,stone:9500000,sec:7200,rate:0.50,eff:"pow",val:12000000,limitR:10,sell:14000000,desc:"永久基礎戰力+1200萬(每境限10顆)"},
+  {id:"pill_12",name:"渡劫飛升仙丹",r:8,bldLv:35,herb:28000000,mat:"不死仙蓮",matN:1,stone:75000000,sec:10800,rate:0.45,eff:"pow",val:100000000,limitR:10,sell:110000000,desc:"永久基礎戰力+1億(每境限10顆)"},
+  {id:"pill_13",name:"初階延壽丹",r:1,bldLv:8,herb:300,mat:"洗髓竹",matN:2,mat2:"龍紋果",mat2N:1,stone:1200,sec:600,rate:0.70,eff:"age",val:25,limitLife:10,sell:2200,desc:"永久壽元上限+25歲(生涯限10顆)"},
+  {id:"pill_14",name:"中階長生丹",r:3,bldLv:17,herb:8000,mat:"紫金芝",matN:2,mat2:"月華草",mat2N:1,stone:35000,sec:2400,rate:0.60,eff:"age",val:150,limitLife:10,sell:55000,desc:"永久壽元上限+150歲(生涯限10顆)"},
+  {id:"pill_15",name:"九轉不老還魂丹",r:7,bldLv:32,herb:4500000,mat:"真火蓮",matN:2,mat2:"不死仙蓮",mat2N:1,stone:12000000,sec:7200,rate:0.50,eff:"age",val:800,limitLife:5,sell:35000000,desc:"永久壽元上限+800歲(生涯限5顆)"}
 ];
-function generate500Npcs(){
-    const s=['林','蘇','葉','蕭','韓','慕容','歐陽','上官','司馬','獨孤','柳','顧','沈','楚','秦','白','夜','冷','鳳','敖','李','王','張','陳','趙','周','吳','鄭','孫','朱','何','呂','施','孔','曹','嚴','華','金','魏','陶','姜','戚','謝','鄒','喻','柏','水','竇','章','雲'];
-    const g=['清風','婉兒','凡','炎','立','雪','無忌','長青','霓裳','忘情','孤城','吹雪','不敗','清影','雅雅','淳風','伯溫','如煙','居仁','無極','平安','姚','源','寧','峰','羽','動','昊','小凡','雪琪','瑤','林','浩','小純','缺','子軒','若曦','紫萱','語嫣','靈兒','逍遙','景天','長卿','重樓','飛蓬','夕瑤','龍葵','天河','菱紗','夢璃'];
-    const sk=Object.keys(sectMeta),list=[];let idx=0;
-    for(let a of s)for(let b of g){
-        if(idx>=500)break;
-        const sectId=idx<450?sk[idx%10]:'none';
-        let rank='外門弟子',pow=105+Math.floor(Math.random()*350),gr=+(1.006+Math.random()*.012).toFixed(4);
-        if(idx<10){rank='鎮派掌教';pow=16000+(10-idx)*850;gr=1.026;}
-        else if(idx<30){rank='太上長老';pow=8500+(30-idx)*300;gr=1.021;}
-        else if(idx<60){rank='傳功長老';pow=4200+(60-idx)*130;gr=1.018;}
-        else if(idx<100){rank='執法堂主';pow=2000+(100-idx)*50;gr=1.015;}
-        else if(idx<180){rank='真傳弟子';pow=900+(180-idx)*12;gr=1.013;}
-        else if(idx<300){rank='內門弟子';pow=400+(300-idx)*4;gr=1.010;}
-        if(sectId==='none')rank='逍遙散修';
-        list.push({id:'npc'+idx,name:a+b,sect:sectId,rank,power:pow,growth:gr});idx++;
-    }
-    return list;
-}
-function getNpcRealmName(pow){
-    for(let i=majorRealms.length-1;i>=0;i--){
-        if(pow>=majorRealms[i].power){const sub=Math.min(9,Math.floor(Math.log(pow/majorRealms[i].power)/Math.log(1.2)));return `${majorRealms[i].name}·${subNames[Math.max(0,sub)]}`;}
-    }
-    return '練氣·一層';
-}
-let state={
-    majorIdx:0,subIdx:0,qi:0,stones:60,herbs:0,pills:0,iron:3,pages:1,love:5,
-    age:16,ticks:0,arrLv:1,gardenLv:1,mineLv:0,libLv:0,towerLv:1,
-    sect:null,sectRankIdx:0,contrib:0,salaryCd:0,taskCds:{},compCds:{},
-    partner:null,partnerAff:{},dualTimer:0,chatCd:0,qiPillTimer:0,bodyPillCount:0,
-    pets:{fox:0,turtle:0,roc:0,dragon:0},debuffTimer:0,activeSkill:'changchun',skillData:{},
-    equipped:{weapon:{name:'木劍',baseStat:15,lv:1,effType:'none',effVal:0,effDesc:'無特殊詞條'},armor:{name:'粗布衣',baseStat:15,lv:1,effType:'none',effVal:0,effDesc:'無特殊詞條'},treasure:null},
-    bag:[],npcs:[],cities:{},siegeCd:0,lastSave:Date.now()
-};
-skillMeta.forEach(s=>{state.skillData[s.id]={lv:s.price===0?1:0,unlocked:s.price===0};});
-state.npcs=generate500Npcs();
-const skInit=Object.keys(sectMeta);
-cityMeta.forEach((c,i)=>{
-    const o=skInit[i%10];
-    const def=state.npcs.find(n=>n.sect===o&&n.power>=c.basePower*.2)||state.npcs.find(n=>n.sect===o);
-    state.cities[c.id]={ownerSect:o,defenderId:def?def.id:'npc0'};
-});
-function fmt(n){if(n<10000)return Math.floor(n).toLocaleString();if(n<1e8)return(n/10000).toFixed(2)+'萬';if(n<1e12)return(n/1e8).toFixed(2)+'億';return(n/1e12).toFixed(2)+'兆';}
-function addLog(msg,cls=""){
-    const box=document.getElementById('log-box'),p=document.createElement('p');
-    if(cls)p.className=cls;p.innerHTML=`[${Math.floor(state.age)}歲] ${msg}`;
-    box.appendChild(p);if(box.children.length>75)box.removeChild(box.firstChild);box.scrollTop=box.scrollHeight;
-}
-function getAllBonuses(){
-    const b={qiPct:0,powerPct:0,crit:.05,critDmg:1.5,lifesteal:0,hpPct:0,breakRate:0,herbPct:0,salaryPct:0,dualPct:0,expLuck:0,towerRew:0,offPct:0};
-    const app=(t,v)=>{if(!t||t==='none'||!v)return;if(t==='allPct'){b.qiPct+=v;b.powerPct+=v;}else if(b[t]!==undefined)b[t]+=v;};
-    ['weapon','armor','treasure'].forEach(s=>{if(state.equipped[s])app(state.equipped[s].effType,state.equipped[s].effVal);});
-    const actSk=skillMeta.find(s=>s.id===state.activeSkill);if(actSk)app(actSk.effType,actSk.effVal);
-    if(state.sect){
-        if(state.sect==='qingyun'){b.powerPct+=.18;b.crit+=.05;}if(state.sect==='danxia')b.herbPct+=.60;
-        if(state.sect==='blood'){b.qiPct+=.30;b.lifesteal+=.08;}if(state.sect==='tianyin')b.dualPct+=.40;
-        if(state.sect==='wanfa'){b.qiPct+=.20;b.offPct+=.15;}if(state.sect==='shenbing')b.critDmg+=.25;
-        if(state.sect==='jingang'){b.hpPct+=.40;b.breakRate+=2;}if(state.sect==='tianji'){b.breakRate+=4;b.expLuck+=.15;}
-        if(state.sect==='yaohuang')b.powerPct+=.12;if(state.sect==='taishang'){b.qiPct+=.22;b.powerPct+=.22;}
-        cityMeta.forEach(c=>{if(state.cities[c.id]?.ownerSect===state.sect)app(c.effType,c.effVal);});
-    }
-    const pm=state.sect==='yaohuang'?1.35:1.0;
-    b.qiPct+=state.pets.fox*.08*pm;b.dualPct+=state.pets.fox*.10*pm;b.hpPct+=state.pets.turtle*.12*pm;b.powerPct+=state.pets.turtle*.05*pm;
-    b.crit+=state.pets.roc*.02*pm;b.expLuck+=state.pets.roc*.05*pm;b.qiPct+=state.pets.dragon*.06*pm;b.powerPct+=state.pets.dragon*.06*pm;b.breakRate+=state.pets.dragon*1*pm;
-    if(state.partner==='lin')b.herbPct+=.50;if(state.partner==='qin')b.powerPct+=.15;if(state.partner==='miao')b.breakRate+=3;
-    if(state.partner==='bai')b.dualPct+=.25;if(state.partner==='leng')b.offPct+=.15;if(state.partner==='chi'){b.crit+=.10;b.critDmg+=.30;}
-    if(state.partner==='feng')b.salaryPct+=.50;if(state.partner==='long'){b.hpPct+=.40;b.lifesteal+=.10;}
-    if(state.partner==='xi'){b.qiPct+=.35;b.powerPct+=.35;}if(state.partner==='nvwa'){b.breakRate+=5;b.qiPct+=.25;b.powerPct+=.25;}
-    return b;
-}
-function getRealmInfo(){const m=majorRealms[state.majorIdx];return{name:`${m.name}·${subNames[state.subIdx]}`,maxQi:Math.floor(m.baseQi*Math.pow(m.growth,state.subIdx)),maxLife:m.life+state.subIdx*Math.floor(m.life*.08),basePower:Math.floor(m.power*Math.pow(1.2,state.subIdx))};}
-function getEquipStat(item){return item?Math.floor(item.baseStat*(1+(item.lv-1)*.35)):0;}
-function getQiRate(){
-    const b=getAllBonuses();let skAdd=0;skillMeta.forEach(s=>{skAdd+=(state.skillData[s.id]?.lv||0)*s.qiLv;});
-    let base=(4+state.arrLv*4.5+skAdd)*Math.pow(1.42,state.majorIdx),mult=(1+b.qiPct)*(1+state.libLv*.12);
-    if(state.sect)mult*=(1+.15*sectPromoteReqs[state.sectRankIdx].auraMult);
-    if(state.partner){const pm=partnerMeta.find(p=>p.id===state.partner),aff=state.partnerAff[state.partner]||0;if(state.dualTimer>0)mult*=(1+pm.dualMult+b.dualPct);mult*=(1+aff*(state.partner==='ye'?.01:.005));}
-    if(state.qiPillTimer>0)mult*=1.5;if(state.debuffTimer>0)mult*=.7;return Math.max(1,Math.floor(base*mult));
-}
-function getTotalPower(){
-    const b=getAllBonuses();let eqSum=getEquipStat(state.equipped.weapon)+getEquipStat(state.equipped.armor)+getEquipStat(state.equipped.treasure);
-    if(state.sect==='shenbing')eqSum*=1.25;let skPow=0;skillMeta.forEach(s=>{skPow+=(state.skillData[s.id]?.lv||0)*s.powLv;});
-    return Math.floor((getRealmInfo().basePower+eqSum+(skPow+state.bodyPillCount*60)*Math.pow(1.38,state.majorIdx))*(1+b.powerPct));
-}
-function getBreakRate(){return Math.min(99,Math.max(15,Math.floor(92-state.majorIdx*6-state.subIdx*2+getAllBonuses().breakRate)));}
-function startCombat(enemyName,enemyPower,onWin,onLose){
-    const b=getAllBonuses(),myPow=getTotalPower();
-    let myMaxHp=Math.floor(myPow*3.5*(1+b.hpPct)),myHp=myMaxHp,enMaxHp=Math.floor(enemyPower*3.5),enHp=enMaxHp;
-    document.getElementById('combat-title').innerText=`⚔️ 宿命對決：你 VS ${enemyName}`;
-    const logDiv=document.getElementById('combat-log');
-    logDiv.innerHTML=`<p style="color:#a78bfa">我方戰力 ${fmt(myPow)}（暴擊 ${Math.round(b.crit*100)}% / 吸血 ${Math.round(b.lifesteal*100)}%）VS 敵方 ${fmt(enemyPower)}</p>`;
-    document.getElementById('combat-close-btn').style.display='none';
-    document.getElementById('combat-modal').style.display='flex';
-    const upd=()=>{
-        document.getElementById('my-hp-text').innerText=`${fmt(Math.max(0,myHp))}/${fmt(myMaxHp)}`;
-        document.getElementById('en-hp-text').innerText=`${fmt(Math.max(0,enHp))}/${fmt(enMaxHp)}`;
-        document.getElementById('my-hp-bar').style.width=`${Math.max(0,myHp/myMaxHp*100)}%`;
-        document.getElementById('en-hp-bar').style.width=`${Math.max(0,enHp/enMaxHp*100)}%`;
-    };upd();
-    let round=1;
-    const timer=setInterval(()=>{
-        const crit=Math.random()<b.crit,dmg=Math.floor(myPow*(.85+Math.random()*.3)*(crit?b.critDmg:1));
-        enHp-=dmg;let hs="";
-        if(b.lifesteal>0){const h=Math.floor(dmg*b.lifesteal);myHp=Math.min(myMaxHp,myHp+h);hs=` (吸血+${fmt(h)})`;}
-        logDiv.innerHTML+=`<p>第${round}合：你造成 <span style="${crit?'color:#f59e0b;font-weight:bold':''}">${fmt(dmg)}${crit?'【暴擊】':''}</span> 傷害${hs}</p>`;
-        if(enHp<=0){
-            clearInterval(timer);upd();const r=onWin?onWin():"";
-            logDiv.innerHTML+=`<p class="log-good">🎉 勝利！擊敗 ${enemyName}！${r}</p>`;
-            logDiv.scrollTop=logDiv.scrollHeight;document.getElementById('combat-close-btn').style.display='block';updateUI();return;
-        }
-        const edmg=Math.floor(enemyPower*(.85+Math.random()*.3));myHp-=edmg;
-        logDiv.innerHTML+=`<p style="color:#fca5a5">第${round}合：${enemyName} 反擊造成 ${fmt(edmg)} 傷害！</p>`;
-        upd();logDiv.scrollTop=logDiv.scrollHeight;
-        if(myHp<=0||round>=15){
-            clearInterval(timer);const r=onLose?onLose():"";
-            logDiv.innerHTML+=`<p class="log-bad">💀 惜敗！${r}</p>`;
-            logDiv.scrollTop=logDiv.scrollHeight;document.getElementById('combat-close-btn').style.display='block';updateUI();return;
-        }
-        round++;
-    },350);
-}
-function attemptBreakthrough(usePill){
-    const r=getRealmInfo();if(state.qi<r.maxQi)return;
-    let rate=getBreakRate();
-    if(usePill){if(state.pills<=0)return addLog("破境丹不足！","log-bad");state.pills--;rate=Math.min(100,rate+30);}
-    if(Math.random()*100<rate){
-        state.qi=0;state.subIdx++;
-        if(state.subIdx>=10){state.subIdx=0;state.majorIdx=Math.min(majorRealms.length-1,state.majorIdx+1);addLog(`⚡ 渡劫成功，踏入【${majorRealms[state.majorIdx].name}】！`,"log-special");}
-        else addLog(`✨ 突破成功，晉升【${getRealmInfo().name}】！`,"log-good");
-    }else{state.qi=Math.floor(state.qi*.65);state.debuffTimer=15;addLog(`💥 突破失敗！經脈受損15秒，修為跌落35%。`,"log-bad");}
-    updateUI();
-}
-function switchTab(id,el){
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
-    el.classList.add('active');document.getElementById('tab-'+id).classList.add('active');updateUI();
-}
-function upgradeBuilding(t){
-    if(t==='arr'){const c=Math.floor(30*Math.pow(1.48,state.arrLv-1));if(state.stones>=c){state.stones-=c;state.arrLv++;addLog(`🔮 聚靈陣升至 Lv.${state.arrLv}`,"log-good");}}
-    else if(t==='garden'){const c=Math.floor(50*Math.pow(1.52,state.gardenLv-1));if(state.stones>=c){state.stones-=c;state.gardenLv++;addLog(`🌿 靈藥園擴建至 Lv.${state.gardenLv}`,"log-good");}}
-    else if(t==='mine'){const c=Math.floor(150*Math.pow(1.6,state.mineLv));if(state.stones>=c){state.stones-=c;state.mineLv++;addLog(`⛏️ 礦脈開採至 Lv.${state.mineLv}`,"log-good");}}
-    else if(t==='lib'){const c=Math.floor(200*Math.pow(1.65,state.libLv));if(state.stones>=c){state.stones-=c;state.libLv++;addLog(`📚 藏經閣修繕至 Lv.${state.libLv}`,"log-good");}}
-    updateUI();
-}
-function trainPet(id){
-    const pm=petMeta.find(p=>p.id===id),lv=state.pets[id]||0,cost=Math.floor(pm.baseCost*Math.pow(1.55,lv));
-    if(state.herbs<cost)return addLog("靈草不足！","log-bad");
-    state.herbs-=cost;state.pets[id]=lv+1;addLog(`🐾 ${pm.name} 進階至 Lv.${state.pets[id]}！`,"log-special");updateUI();
-}
-function craftItem(t){
-    if(t==='breakPill'){const c=state.sect==='danxia'?12:25;if(state.herbs<c)return addLog(`靈草不足（需${c}）！`,"log-bad");state.herbs-=c;state.pills++;addLog("💊 煉成【破境丹】×1！","log-good");}
-    else if(t==='qiPill'){if(state.herbs<15)return addLog("靈草不足（需15）！","log-bad");state.herbs-=15;state.qiPillTimer=60;addLog("🧪 服下【聚氣丹】，60秒吐納+50%！","log-good");}
-    else if(t==='bodyPill'){if(state.herbs<30)return addLog("靈草不足（需30）！","log-bad");state.herbs-=30;state.bodyPillCount++;addLog("💪 煉成【洗髓丹】，永久基礎戰力提升！","log-good");}
-    updateUI();
-}
-function getHerbUnitPrice(){return Math.max(2,Math.floor(2*Math.pow(1.3,state.majorIdx)));}
-function sellHerbs(mode){
-    const amt=mode==='all'?state.herbs:50;
-    if(amt<=0||state.herbs<amt)return addLog(`靈草不足（需 ${mode==='all'?1:50} 株）！`,"log-bad");
-    const gain=amt*getHerbUnitPrice();
-    state.herbs-=amt;state.stones+=gain;
-    addLog(`🌿 在坊市售出 ${fmt(amt)} 株靈草，換得 ${fmt(gain)} 💎靈石！`,"log-good");
-    updateUI();
-}
-function getMatPrices(){
-    const m=Math.pow(1.35,state.majorIdx);
-    return{iron:Math.floor(80*m),pages:Math.floor(150*m),love:Math.floor(120*m),pills:Math.floor(200*m)};
-}
-function buyMat(type){
-    const p=getMatPrices()[type],names={iron:'🔩 精鐵',pages:'📜 功法殘頁',love:'💕 定情信物',pills:'💊 破境丹'};
-    if(state.stones<p)return addLog(`靈石不足（需 ${fmt(p)} 💎）！`,"log-bad");
-    state.stones-=p;state[type]++;
-    addLog(`🛍️ 花費 ${fmt(p)} 靈石，購得【${names[type]}】×1！`,"log-good");
-    updateUI();
-}
-function forgeSlot(s){const eq=state.equipped[s];if(!eq)return;const c=eq.lv*2;if(state.iron<c)return addLog(`精鐵不足（需${c}）！`,"log-bad");state.iron-=c;eq.lv++;addLog(`🔨 【${eq.name}】強化至 +${eq.lv}！`,"log-good");updateUI();}
-function buyEquip(id){
-    const it=equipCatalog.find(e=>e.id===id);
-    if(state.stones<it.price)return addLog("靈石不足！","log-bad");
-    state.stones-=it.price;
-    state.bag.push({...it,uid:Math.floor(Date.now()*1000+Math.random()*1000),lv:1});
-    addLog(`🛍️ 購入【${it.name}】！`,"log-good");
-    updateUI();
-}
-function equipBagItem(uid){
-    const i=state.bag.findIndex(x=>x.uid==uid);
-    if(i===-1)return;
-    const it=state.bag[i],old=state.equipped[it.slot];
-    state.bag.splice(i,1);
-    if(old){
-        if(!old.uid)old.uid=Math.floor(Date.now()*1000+Math.random()*1000);
-        state.bag.push(old);
-    }
-    state.equipped[it.slot]=it;
-    addLog(`⚔️ 裝備了【${it.name}】！`,"log-good");
-    updateUI();
-}
-function sellBagItem(uid){
-    const i=state.bag.findIndex(x=>x.uid==uid);
-    if(i===-1)return;
-    const it=state.bag[i],val=Math.max(10,Math.floor((it.price||20)*0.5+(it.lv-1)*15));
-    state.bag.splice(i,1);
-    state.stones+=val;
-    addLog(`💰 販售【${it.name} (+${it.lv})】，獲得 ${fmt(val)} 靈石！`,"log-good");
-    updateUI();
-}
-function unlockOrUpgradeSkill(id){
-    const m=skillMeta.find(s=>s.id===id),sd=state.skillData[id];
-    if(!sd.unlocked){if(state.stones<m.price)return addLog("靈石不足！","log-bad");state.stones-=m.price;sd.unlocked=true;sd.lv=1;addLog(`📖 購得《${m.name}》！`,"log-special");}
-    else{const c=sd.lv*2;if(state.pages<c)return addLog(`殘頁不足（需${c}）！`,"log-bad");state.pages-=c;sd.lv++;addLog(`📖 《${m.name}》參悟至第 ${sd.lv} 重！`,"log-good");}
-    updateUI();
-}
-function setActiveSkill(id){state.activeSkill=id;addLog(`🔥 切換主修《${skillMeta.find(s=>s.id===id).name}》！`,"log-special");updateUI();}
-function joinSect(id){state.sect=id;state.sectRankIdx=0;state.contrib=0;addLog(`🏛️ 拜入【${sectMeta[id].name}】！`,"log-special");updateUI();}
-function leaveSect(){if(state.stones<200)return addLog("叛出需 200 靈石！","log-bad");state.stones-=200;state.sect=null;state.sectRankIdx=0;state.contrib=0;addLog("🚪 自廢宗門印記，成為散修。","log-bad");updateUI();}
-function claimSalary(){
-    if(state.salaryCd>0||!state.sect)return;
-    const b=getAllBonuses(),rk=sectPromoteReqs[state.sectRankIdx],amt=Math.floor(sectMeta[state.sect].baseSal*rk.taxMult*Math.pow(1.35,state.majorIdx)*(1+b.salaryPct));
-    state.stones+=amt;state.salaryCd=60;addLog(`💰 領取宗門俸祿：+${fmt(amt)} 靈石！`,"log-good");updateUI();
-}
-function promoteSectRank(){
-    const nxt=state.sectRankIdx+1;if(nxt>=sectPromoteReqs.length)return;
-    const req=sectPromoteReqs[nxt];if(state.contrib<req.contrib||state.majorIdx<req.reqMajor)return addLog("貢獻或境界不足！","log-bad");
-    startCombat(req.enemyName,req.enemyPower,()=>{state.contrib-=req.contrib;state.sectRankIdx=nxt;addLog(`🎖️ 晉升為【${req.rank}】！`,"log-special");return `晉升【${req.rank}】！`;},()=>"考核失敗！");
-}
-function doSectComp(id){
-    const c=sectComps.find(x=>x.id===id);if((state.compCds[id]||0)>0)return;
-    const ep=Math.max(300,Math.floor(getTotalPower()*c.powMult));state.compCds[id]=c.cdMax;
-    startCombat(`${sectMeta[state.sect].name}·大比對手`,ep,()=>{state.contrib+=c.contrib;c.fn();addLog(`🏆 奪得【${c.name}】桂冠！獲得 ${c.rewText}！`,"log-special");return c.rewText;},()=>"大比惜敗，仍獲鼓勵。");
-}
-function doSectTask(id){
-    const t=sectTasks.find(x=>x.id===id);if((state.taskCds[id]||0)>0||getTotalPower()<t.reqPower)return;
-    state.taskCds[id]=t.cdMax;state.contrib+=t.contrib;t.fn();addLog(`📜 完成【${t.name}】，獲得 ${t.rewText}！`,"log-good");updateUI();
-}
-function bondPartner(id){const pm=partnerMeta.find(p=>p.id===id);if(state.love<pm.cost)return addLog(`信物不足（需${pm.cost}💕）！`,"log-bad");state.love-=pm.cost;state.partner=id;if(!state.partnerAff[id])state.partnerAff[id]=10;addLog(`💕 與【${pm.name}】結為道侶！`,"log-special");updateUI();}
-function startDualCultivation(){if(!state.partner)return;state.dualTimer=45;addLog("💞 開啟陰陽雙修（45秒吐納暴增）！","log-special");updateUI();}
-function giftPartner(){if(!state.partner||state.love<2)return addLog("信物不足（需2💕）！","log-bad");state.love-=2;let g=10;if(state.partner==='su')g=15;if(state.sect==='tianyin')g=Math.floor(g*1.25);state.partnerAff[state.partner]=(state.partnerAff[state.partner]||0)+g;addLog(`🎁 贈送信物，好感度 +${g}！`,"log-good");updateUI();}
-function chatPartner(){if(!state.partner||state.chatCd>0)return;state.chatCd=20;let g=state.partner==='su'?8:5;state.partnerAff[state.partner]=(state.partnerAff[state.partner]||0)+g;addLog(`💬 月下談心，好感度 +${g}！`,"log-good");updateUI();}
-function exploreMap(id){
-    const m=worldMaps.find(x=>x.id===id);if(state.stones<m.cost)return addLog(`盤纏不足（需${m.cost}💎）！`,"log-bad");
-    state.stones-=m.cost;const b=getAllBonuses();
-    if(Math.random()<m.fightRate){
-        startCombat(m.enemyName,m.enemyPower,()=>{const r=m.winFn();addLog(`🗺️ 探索【${m.name}】斬妖獲得：${r}！`,"log-good");return r;},()=>{const l=Math.floor(state.qi*m.qiLoss);state.qi=Math.max(0,state.qi-l);addLog(`💀 不敵 ${m.enemyName}，修為跌落 ${fmt(l)}！`,"log-bad");return `損失 ${fmt(l)} 修為`;});
-    }else{const r=m.winFn();if(Math.random()<b.expLuck){state.stones+=m.cost;addLog(`🍀 尋寶觸發！探索【${m.name}】額外撿回盤纏，獲得：${r}！`,"log-special");}else addLog(`🗺️ 平安探索【${m.name}】：${r}！`,"log-good");updateUI();}
-}
-function challengeTower(){
-    const ep=Math.floor(300*Math.pow(1.42,state.towerLv-1));
-    startCombat(`鎮妖塔第${state.towerLv}層守衛`,ep,()=>{
-        const b=getAllBonuses(),sr=Math.floor(60*Math.pow(1.38,state.towerLv-1)*(1+b.towerRew));
-        state.stones+=sr;let ex="";
-        if(state.towerLv%3===0){state.pages++;ex+="、+1📜";}if(state.towerLv%5===0){state.pills++;ex+="、+1💊";}
-        state.towerLv++;addLog(`🗼 攻破鎮妖塔！+${fmt(sr)}💎${ex}`,"log-special");return `+${fmt(sr)}💎${ex}`;
-    },()=>"挑戰失敗！");
-}
-function challengeCity(cid){
-    if(!state.sect)return addLog("需先加入宗門！","log-bad");if(state.siegeCd>0)return addLog("攻城冷卻中！","log-bad");
-    const c=cityMeta.find(x=>x.id===cid),cs=state.cities[cid];if(cs.ownerSect===state.sect)return;
-    const def=state.npcs.find(n=>n.id===cs.defenderId)||{name:'守城大將',power:c.basePower};
-    const ep=Math.max(c.basePower,Math.floor(def.power));state.siegeCd=45;
-    startCombat(`${sectMeta[cs.ownerSect].name}·${def.name}`,ep,()=>{
-        cs.ownerSect=state.sect;const ms=state.npcs.find(n=>n.sect===state.sect)||state.npcs[0];
-        cs.defenderId=ms.id;state.contrib+=300;
-        addLog(`🚩 攻克【${c.name}】！本宗全體享有【${c.effDesc}】，+300貢獻！`,"log-special");return `佔領【${c.name}】！`;
-    },()=>"攻城失利！");
-}
-function sparNpc(nid){
-    const n=state.npcs.find(x=>x.id===nid);if(!n)return;
-    startCombat(`${n.name}（${getNpcRealmName(n.power)}）`,Math.floor(n.power),()=>{const s=Math.max(30,Math.floor(n.power*.05));state.stones+=s;addLog(`⚔️ 切磋擊敗【${n.name}】，贏得 +${fmt(s)}💎！`,"log-good");return `+${fmt(s)}💎`;},()=>"切磋惜敗！");
-}
-function saveGame(m=false){state.lastSave=Date.now();localStorage.setItem('xiuxian_full_v6',JSON.stringify(state));if(m)addLog("💾 天道玉簡存檔成功！","log-good");}
-function resetGame(){if(confirm("確定要兵解重修，清空存檔嗎？")){localStorage.removeItem('xiuxian_full_v6');location.reload();}}
-function updateUI(){
-    const r=getRealmInfo(),qr=getQiRate(),tp=getTotalPower(),br=getBreakRate();
-    document.getElementById('ui-realm').innerText=r.name;
-    document.getElementById('ui-power').innerText=fmt(tp);
-    document.getElementById('ui-age').innerText=`${Math.floor(state.age)} / ${r.maxLife} 歲`;
-    document.getElementById('ui-sect-badge').innerText=state.sect?`${sectMeta[state.sect].name}·${sectPromoteReqs[state.sectRankIdx].rank}`:"逍遙散修";
-    document.getElementById('ui-stones').innerText=fmt(state.stones);
-    document.getElementById('ui-herbs').innerText=fmt(state.herbs);
-    document.getElementById('ui-pills').innerText=fmt(state.pills);
-    document.getElementById('ui-iron').innerText=fmt(state.iron);
-    document.getElementById('ui-pages').innerText=fmt(state.pages);
-    document.getElementById('ui-love').innerText=fmt(state.love);
-    document.getElementById('ui-qi-text').innerText=`${fmt(state.qi)} / ${fmt(r.maxQi)}`;
-    document.getElementById('ui-qi-bar').style.width=`${Math.min(100,state.qi/r.maxQi*100)}%`;
-    document.getElementById('ui-qi-rate').innerText=`+${fmt(qr)}/秒`;
-
-    let bf=[];if(state.dualTimer>0)bf.push(`💞雙修(${state.dualTimer}s)`);if(state.qiPillTimer>0)bf.push(`🧪聚氣丹(${state.qiPillTimer}s)`);if(state.debuffTimer>0)bf.push(`💥經脈受損(${state.debuffTimer}s)`);
-    document.getElementById('ui-buff-text').innerText=bf.join(' | ');
-
-    const cb=state.qi>=r.maxQi;
-    document.getElementById('btn-break').disabled=!cb;document.getElementById('btn-break').innerText=`⚡ 衝擊瓶頸 (${br}%)`;
-    document.getElementById('btn-break-pill').disabled=!cb||state.pills<=0;document.getElementById('btn-break-pill').innerText=`💊 丹藥破境 (${Math.min(100,br+30)}%)`;
-
-    document.getElementById('ui-arr-lv').innerText=`Lv.${state.arrLv}`;document.getElementById('ui-arr-cost').innerText=fmt(Math.floor(30*Math.pow(1.48,state.arrLv-1)));
-    document.getElementById('ui-garden-lv').innerText=`Lv.${state.gardenLv}`;document.getElementById('ui-garden-cost').innerText=fmt(Math.floor(50*Math.pow(1.52,state.gardenLv-1)));
-    document.getElementById('ui-mine-lv').innerText=`Lv.${state.mineLv}`;document.getElementById('ui-mine-cost').innerText=fmt(Math.floor(150*Math.pow(1.6,state.mineLv)));
-    document.getElementById('ui-lib-lv').innerText=`Lv.${state.libLv}`;document.getElementById('ui-lib-cost').innerText=fmt(Math.floor(200*Math.pow(1.65,state.libLv)));
-
-    document.getElementById('pet-list').innerHTML=petMeta.map(p=>{const lv=state.pets[p.id]||0,c=Math.floor(p.baseCost*Math.pow(1.55,lv));return `<div class="list-item"><div class="item-info"><div class="item-title">${p.name} <span class="badge-tag" style="background:#be185d">Lv.${lv}</span></div><div class="item-desc">${p.desc}</div></div><button class="btn-purple" style="padding:5px 10px" onclick="trainPet('${p.id}')">餵養(${fmt(c)}🌿)</button></div>`;}).join('');
-
-    document.getElementById('ui-danxia-hint').innerText=state.sect==='danxia'?'🔥 丹霞聖地特權：破境丹消耗減半（12🌿）！':'';
-        const mp=getMatPrices();
-    document.getElementById('ui-buy-iron').innerText=fmt(mp.iron);
-    document.getElementById('ui-buy-pages').innerText=fmt(mp.pages);
-    document.getElementById('ui-buy-love').innerText=fmt(mp.love);
-    document.getElementById('ui-buy-pills').innerText=fmt(mp.pills);
-    document.getElementById('ui-herb-price50').innerText=fmt(50*getHerbUnitPrice());
-    document.getElementById('ui-herb-priceAll').innerText=fmt(state.herbs*getHerbUnitPrice());
-    document.getElementById('ui-break-pill-cost').innerText=state.sect==='danxia'?'12':'25';
-    ['weapon','armor','treasure'].forEach(s=>{
-        const eq=state.equipped[s];
-        document.getElementById(`eq-${s}-name`).innerText=eq?`${eq.name} (+${eq.lv})`:'未裝備';
-        document.getElementById(`eq-${s}-stat`).innerText=eq?`戰力 +${fmt(getEquipStat(eq))} | ${eq.effDesc}`:'無加成';
-        const btn=document.getElementById(`btn-forge-${s}`);btn.disabled=!eq;btn.innerText=eq?`🔨 強化(${eq.lv*2}🔩)`:'無法強化';
-    });
-
-    document.getElementById('bag-list').innerHTML=state.bag.length===0?'<div style="font-size:.78rem;color:#64748b">儲物袋空空如也...</div>':state.bag.map(i=>{if(!i.uid)i.uid=Math.floor(Date.now()*1000+Math.random()*1000);const val=Math.max(10,Math.floor((i.price||20)*0.5+(i.lv-1)*15));return `<div class="list-item"><div class="item-info"><div class="item-title">${i.name} (+${i.lv})</div><div class="item-desc">戰力 +${fmt(getEquipStat(i))} | ${i.effDesc}</div></div><div style="display:flex;gap:4px"><button class="btn-blue" style="padding:5px 8px" onclick="equipBagItem('${i.uid}')">裝備</button><button class="btn-red" style="padding:5px 8px" onclick="sellBagItem('${i.uid}')">販售(${fmt(val)}💎)</button></div></div>`;}).join('');
-
-    const flt=document.getElementById('shop-filter').value;
-    document.getElementById('shop-list').innerHTML=equipCatalog.filter(e=>flt==='all'||e.slot===flt).map(e=>`<div class="list-item"><div class="item-info"><div class="item-title">${e.name}</div><div class="item-desc">基礎戰力 +${fmt(e.baseStat)} | ${e.effDesc}</div></div><button class="btn-gold" style="padding:5px 10px" onclick="buyEquip('${e.id}')">${fmt(e.price)}💎</button></div>`).join('');
-
-    const actSk=skillMeta.find(s=>s.id===state.activeSkill);
-    document.getElementById('ui-active-skill-name').innerText=`${actSk.name} (第${state.skillData[actSk.id].lv}重)`;
-    document.getElementById('ui-active-skill-desc').innerText=actSk.desc;
-       document.getElementById('skill-list').innerHTML=skillMeta.map(s=>{const sd=state.skillData[s.id],ia=state.activeSkill===s.id;return `<div class="list-item"><div class="item-info"><div class="item-title">${s.name} ${sd.unlocked?`<span class="badge-tag" style="background:#047857">第${sd.lv}重</span>`:''}</div><div class="item-desc">${s.desc}</div></div><div style="display:flex;gap:4px">${sd.unlocked?`<button class="btn-purple" style="padding:5px 8px" onclick="unlockOrUpgradeSkill('${s.id}')">參悟(${sd.lv*2}📜)</button>${!ia?`<button class="btn-blue" style="padding:5px 8px" onclick="setActiveSkill('${s.id}')">主修</button>`:''}`:`<button class="btn-gold" style="padding:5px 8px" onclick="unlockOrUpgradeSkill('${s.id}')">購買(${fmt(s.price)}💎)</button>`}</div></div>`;}).join('');
-
-    if(!state.sect){
-        document.getElementById('sect-none-view').style.display='block';document.getElementById('sect-member-view').style.display='none';
-        document.getElementById('sect-list').innerHTML=Object.entries(sectMeta).map(([id,m])=>`<div class="list-item"><div class="item-info"><div class="item-title">${m.name}</div><div class="item-desc">${m.desc}</div></div><button class="btn-blue" style="padding:6px 10px" onclick="joinSect('${id}')">拜入山門</button></div>`).join('');
-    }else{
-        document.getElementById('sect-none-view').style.display='none';document.getElementById('sect-member-view').style.display='block';
-        const sm=sectMeta[state.sect],rk=sectPromoteReqs[state.sectRankIdx];
-        document.getElementById('ui-sect-name').innerText=sm.name;document.getElementById('ui-sect-rank').innerText=rk.rank;document.getElementById('ui-sect-contrib').innerText=fmt(state.contrib);
-        document.getElementById('ui-sect-bonus').innerText=`${sm.desc} | 聚靈 +${Math.round(15*rk.auraMult)}%`;
-        const sb=document.getElementById('btn-salary');sb.disabled=state.salaryCd>0;sb.innerText=state.salaryCd>0?`俸祿(${state.salaryCd}s)`:'💰 領取俸祿';
-        const nr=sectPromoteReqs[state.sectRankIdx+1],pb=document.getElementById('btn-promote');
-        if(!nr){pb.disabled=true;pb.innerText='已達宗門最高職位';}else{const ok=state.contrib>=nr.contrib&&state.majorIdx>=nr.reqMajor;pb.disabled=!ok;pb.innerText=`⚔️ 晉升【${nr.rank}】(${nr.contrib}貢獻/${majorRealms[nr.reqMajor].name})`;}
-        document.getElementById('sect-comp-list').innerHTML=sectComps.map(c=>{const cd=state.compCds[c.id]||0;return `<div class="list-item"><div class="item-info"><div class="item-title">${c.name}</div><div class="item-desc">獎勵：${c.rewText}</div></div><button class="btn-gold" style="padding:5px 10px" ${cd>0?'disabled':''} onclick="doSectComp('${c.id}')">${cd>0?cd+'s':'參賽'}</button></div>`;}).join('');
-        document.getElementById('sect-task-list').innerHTML=sectTasks.map(t=>{const cd=state.taskCds[t.id]||0,lk=tp<t.reqPower;return `<div class="list-item"><div class="item-info"><div class="item-title">${t.name}</div><div class="item-desc">戰力需求 ${fmt(t.reqPower)} | ${t.rewText}</div></div><button class="btn-green" style="padding:5px 10px" ${(cd>0||lk)?'disabled':''} onclick="doSectTask('${t.id}')">${lk?'戰力不足':(cd>0?cd+'s':'領取')}</button></div>`;}).join('');
-    }
-
-    if(!state.partner){
-        document.getElementById('partner-active-box').style.display='none';document.getElementById('partner-select-box').style.display='block';
-        document.getElementById('partner-list').innerHTML=partnerMeta.map(p=>`<div class="list-item"><div class="item-info"><div class="item-title">${p.name}</div><div class="item-desc">${p.desc}</div></div><button class="btn-pink" style="padding:6px 10px" onclick="bondPartner('${p.id}')">結緣(${p.cost}💕)</button></div>`).join('');
-    }else{
-        document.getElementById('partner-active-box').style.display='block';document.getElementById('partner-select-box').style.display='none';
-        const pm=partnerMeta.find(p=>p.id===state.partner),aff=state.partnerAff[state.partner]||0;
-        document.getElementById('ui-partner-name').innerText=pm.name;document.getElementById('ui-partner-aff').innerText=aff;
-        document.getElementById('ui-partner-bonus').innerText=`${pm.desc} | 好感吐納 +${(aff*(state.partner==='ye'?1:.5)).toFixed(1)}%`;
-        const cb2=document.getElementById('btn-chat');cb2.disabled=state.chatCd>0;cb2.innerText=state.chatCd>0?`💬 冷卻(${state.chatCd}s)`:'💬 月下談心';
-    }
-
-    document.getElementById('map-list').innerHTML=worldMaps.map(m=>{const lk=tp<m.reqPower;return `<div class="list-item"><div class="item-info"><div class="item-title">${m.name}</div><div class="item-desc">需求 ${fmt(m.reqPower)} | ${m.desc}</div></div><button class="btn-blue" style="padding:5px 10px" ${lk?'disabled':''} onclick="exploreMap('${m.id}')">${lk?'未解鎖':`探索(${fmt(m.cost)}💎)`}</button></div>`;}).join('');
-    document.getElementById('ui-tower-lv').innerText=state.towerLv;document.getElementById('ui-tower-pow').innerText=fmt(Math.floor(300*Math.pow(1.42,state.towerLv-1)));
-
-    const cdb=document.getElementById('ui-siege-cd');if(state.siegeCd>0){cdb.style.display='block';cdb.innerText=`⏳ 攻城冷卻：${state.siegeCd} 秒`;}else cdb.style.display='none';
-    document.getElementById('city-list').innerHTML=cityMeta.map(c=>{const cs=state.cities[c.id],on=sectMeta[cs.ownerSect]?.name||'無主',im=state.sect&&cs.ownerSect===state.sect;return `<div class="list-item"><div class="item-info"><div class="item-title">${c.name} <span class="badge-tag" style="background:${im?'#059669':'#475569'}">${on}</span></div><div class="item-desc">加成：${c.effDesc} | 守軍約 ${fmt(c.basePower)}</div></div><button class="btn-red" style="padding:5px 10px" ${im?'disabled':''} onclick="challengeCity('${c.id}')">${im?'本宗領地':'攻城'}</button></div>`;}).join('');
-
-    const allR=[...state.npcs.map(n=>({...n,isMe:false})),{id:'me',name:'🌟 我（天命之子）',sect:state.sect||'none',rank:state.sect?sectPromoteReqs[state.sectRankIdx].rank:'逍遙散修',power:tp,isMe:true}];
-    allR.sort((a,b)=>b.power-a.power);
-    document.getElementById('ui-my-rank').innerText=`第 ${allR.findIndex(x=>x.isMe)+1} 名`;
-    const kw=document.getElementById('npc-search').value.trim();
-    const fltR=kw?allR.map((x,i)=>({...x,rk:i+1})).filter(x=>x.name.includes(kw)||(sectMeta[x.sect]?.name||'散修').includes(kw)):allR.slice(0,50).map((x,i)=>({...x,rk:i+1}));
-    document.getElementById('rank-list').innerHTML=fltR.map(x=>{const sn=x.sect==='none'?'逍遙散修':sectMeta[x.sect].name;return `<div class="list-item" style="${x.isMe?'border-color:#f59e0b;background:rgba(245,158,11,.12)':''}"><div class="item-info"><div class="item-title">#${x.rk} ${x.name} <span class="badge-tag" style="background:#334155">${sn}·${x.rank}</span></div><div class="item-desc">${getNpcRealmName(x.power)} | 戰力：${fmt(x.power)}</div></div>${!x.isMe?`<button class="btn-blue" style="padding:4px 8px;font-size:.75rem" onclick="sparNpc('${x.id}')">切磋</button>`:'<span style="color:#fbbf24;font-size:.8rem;font-weight:bold">本尊</span>'}</div>`;}).join('');
-}
-(function init(){
-    const saved=localStorage.getItem('xiuxian_full_v6');
-    if(saved){
-        try{
-            const p=JSON.parse(saved);Object.assign(state,p);
-            const off=Math.min(43200,Math.floor((Date.now()-(state.lastSave||Date.now()))/1000));
-            if(off>10){
-                const b=getAllBonuses(),eff=.5+b.offPct,oq=Math.floor(getQiRate()*off*eff);
-                state.qi=Math.min(getRealmInfo().maxQi,state.qi+oq);
-                addLog(`💤 離線閉關 ${off} 秒（效率 ${Math.round(eff*100)}%），吸收 ${fmt(oq)} 點天地靈氣！`,"log-special");
-            }
-        }catch(e){}
-    }
-    updateUI();
-})();
-
-setInterval(()=>{
-    const r=getRealmInfo(),b=getAllBonuses();
-    state.qi=Math.min(r.maxQi,state.qi+getQiRate());state.ticks++;
-    if(state.ticks%10===0)state.age+=.25;
-    if(state.ticks%3===0)state.herbs+=Math.floor((1+state.gardenLv*1.5)*(1+b.herbPct));
-    if(state.mineLv>0&&state.ticks%2===0)state.stones+=Math.floor(state.mineLv*6*Math.pow(1.25,state.majorIdx)*(state.partner==='feng'?1.5:1));
-    if(state.dualTimer>0)state.dualTimer--;if(state.qiPillTimer>0)state.qiPillTimer--;if(state.debuffTimer>0)state.debuffTimer--;
-    if(state.salaryCd>0)state.salaryCd--;if(state.chatCd>0)state.chatCd--;if(state.siegeCd>0)state.siegeCd--;
-    Object.keys(state.taskCds).forEach(k=>{if(state.taskCds[k]>0)state.taskCds[k]--;});
-    Object.keys(state.compCds).forEach(k=>{if(state.compCds[k]>0)state.compCds[k]--;});
-    if(state.ticks%15===0)state.npcs.forEach(n=>{n.power=Math.floor(n.power*n.growth);});
-    if(state.ticks%30===0)saveGame(false);
-    updateUI();
-},1000);
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-}
-</script>
-</body>
-</html>
+// === 5. 獨立資料庫：地火煉丹配方庫 (完整15種) ===
+DB.pills = [
+  {id:"pill_01",name:"下品破境丹",r:0,bldLv:1,herb:30,mat:"聚靈花",matN:1,stone:30,sec:30,rate:0.85,eff:"bt",val:0.05,sell:90,desc:"突破率+5%(單次限1顆)"},
+  {id:"pill_02",name:"中品破境丹",r:1,bldLv:6,herb:150,mat:"洗髓竹",matN:2,stone:200,sec:120,rate:0.75,eff:"bt",val:0.10,sell:550,desc:"突破率+10%(單次限1顆)"},
+  {id:"pill_03",name:"上品破境丹",r:2,bldLv:11,herb:800,mat:"龍紋果",matN:2,mat2:"紫金芝",mat2N:1,stone:1500,sec:600,rate:0.65,eff:"bt",val:0.15,sell:12000,desc:"突破率+15%(單次限1顆)"},
+  {id:"pill_04",name:"清心鎮魔丹",r:0,bldLv:3,herb:50,mat:"清心草",matN:1,stone:80,sec:60,rate:0.85,eff:"clearDemon",val:1,sell:220,desc:"立即解除走火入魔狀態"},
+  {id:"pill_05",name:"凡俗淬體丹",r:0,bldLv:2,herb:40,mat:"清心草",matN:1,stone:40,sec:45,rate:0.85,eff:"pow",val:5,limitR:10,sell:120,desc:"永久基礎戰力+5(每境限10顆)"},
+  {id:"pill_06",name:"真元龍虎丹",r:1,bldLv:7,herb:200,mat:"洗髓竹",matN:1,stone:300,sec:180,rate:0.78,eff:"pow",val:45,limitR:10,sell:650,desc:"永久基礎戰力+45(每境限10顆)"},
+  {id:"pill_07",name:"金丹混元丹",r:2,bldLv:12,herb:1000,mat:"龍紋果",matN:1,stone:2000,sec:480,rate:0.70,eff:"pow",val:350,limitR:10,sell:3800,desc:"永久基礎戰力+350(每境限10顆)"},
+  {id:"pill_08",name:"元嬰紫府神丹",r:3,bldLv:16,herb:6000,mat:"紫金芝",matN:1,stone:15000,sec:900,rate:0.65,eff:"pow",val:2800,limitR:10,sell:25000,desc:"永久基礎戰力+2800(每境限10顆)"},
+  {id:"pill_09",name:"化神歸一仙丹",r:4,bldLv:20,herb:45000,mat:"月華草",matN:1,stone:120000,sec:1800,rate:0.60,eff:"pow",val:22000,limitR:10,sell:180000,desc:"永久基礎戰力+2.2萬(每境限10顆)"},
+  {id:"pill_10",name:"煉虛破界神丹",r:5,bldLv:24,herb:350000,mat:"真火蓮",matN:1,stone:950000,sec:3600,rate:0.55,eff:"pow",val:180000,limitR:10,sell:1400000,desc:"永久基礎戰力+18萬(每境限10顆)"},
+  {id:"pill_11",name:"大乘造化道丹",r:7,bldLv:30,herb:3500000,mat:"菩提子",matN:1,stone:9500000,sec:7200,rate:0.50,eff:"pow",val:12000000,limitR:10,sell:14000000,desc:"永久基礎戰力+1200萬(每境限10顆)"},
+  {id:"pill_12",name:"渡劫飛升仙丹",r:8,bldLv:35,herb:28000000,mat:"不死仙蓮",matN:1,stone:75000000,sec:10800,rate:0.45,eff:"pow",val:100000000,limitR:10,sell:110000000,desc:"永久基礎戰力+1億(每境限10顆)"},
+  {id:"pill_13",name:"初階延壽丹",r:1,bldLv:8,herb:300,mat:"洗髓竹",matN:2,mat2:"龍紋果",mat2N:1,stone:1200,sec:600,rate:0.70,eff:"age",val:25,limitLife:10,sell:2200,desc:"永久壽元上限+25歲(生涯限10顆)"},
+  {id:"pill_14",name:"中階長生丹",r:3,bldLv:17,herb:8000,mat:"紫金芝",matN:2,mat2:"月華草",mat2N:1,stone:35000,sec:2400,rate:0.60,eff:"age",val:150,limitLife:10,sell:55000,desc:"永久壽元上限+150歲(生涯限10顆)"},
+  {id:"pill_15",name:"九轉不老還魂丹",r:7,bldLv:32,herb:4500000,mat:"真火蓮",matN:2,mat2:"不死仙蓮",mat2N:1,stone:12000000,sec:7200,rate:0.50,eff:"age",val:800,limitLife:5,sell:35000000,desc:"永久壽元上限+800歲(生涯限5顆)"}
+];
+// === 7. 獨立資料庫：絕色仙侶庫 (完整18位) ===
+DB.partners = [
+  {id:"pt_01",name:"林婉兒",title:"青牛鎮青梅竹馬",r:0,cost:150,gift:"基礎靈草",eff:"qiBonus",b:0.01,inc:0.0015,dualB:0.30,dur:120,cd:300,perk:"雙修額外獲靈石"},
+  {id:"pt_02",name:"蘇清雪",title:"百草谷採藥女",r:0,cost:220,gift:"聚靈花",eff:"herbBonus",b:0.015,inc:0.002,dualB:0.32,dur:120,cd:300,perk:"雙修機率獲隨機種子"},
+  {id:"pt_03",name:"柳如煙",title:"萬寶樓千金",r:1,cost:1500,gift:"下品破境丹",eff:"stoneBonus",b:0.015,inc:0.002,dualB:0.36,dur:120,cd:330,perk:"雙修期間靈石+15%"},
+  {id:"pt_04",name:"楚靈溪",title:"青雲劍宗大師姐",r:1,cost:1800,gift:"凡俗淬體丹",eff:"crit",b:0.008,inc:0.001,dualB:0.38,dur:120,cd:330,perk:"雙修期間暴擊+5%"},
+  {id:"pt_05",name:"慕容嫣",title:"合歡宗聖女",r:2,cost:11000,gift:"洗髓竹",eff:"dualBonus",b:0.025,inc:0.0035,dualB:0.55,dur:180,cd:360,perk:"雙修時間延長至180秒"},
+  {id:"pt_06",name:"葉紫衣",title:"天機閣女陣師",r:2,cost:12500,gift:"中品破境丹",eff:"alchemyBonus",b:0.012,inc:0.0015,dualB:0.40,dur:120,cd:360,perk:"雙修期間煉丹加速20%"},
+  {id:"pt_07",name:"洛冰璃",title:"寒月宮宮主",r:3,cost:68000,gift:"赤血龍紋果",eff:"dodge",b:0.008,inc:0.001,dualB:0.44,dur:135,cd:390,perk:"心魔虛弱時間減半"},
+  {id:"pt_08",name:"鳳九歌",title:"離火神宗神女",r:3,cost:80000,gift:"真元龍虎丹",eff:"critDmg",b:0.025,inc:0.0035,dualB:0.46,dur:135,cd:390,perk:"雙修期間總戰力+8%"},
+  {id:"pt_09",name:"雲夢澤",title:"太上忘情道傳人",r:4,cost:450000,gift:"九葉紫金芝",eff:"btBonus",b:0.006,inc:0.0008,dualB:0.50,dur:150,cd:420,perk:"突破失敗損失減10%"},
+  {id:"pt_10",name:"姬無雙",title:"大周皇朝女帝",r:4,cost:550000,gift:"金丹混元丹",eff:"allStat",b:0.01,inc:0.0015,dualB:0.52,dur:150,cd:420,perk:"雙修期間仙城分紅+10%"},
+  {id:"pt_11",name:"瑤池聖女",title:"崑崙仙境傳人",r:5,cost:3200000,gift:"太陰月華草",eff:"ageBonus",b:0.025,inc:0.0035,dualB:0.56,dur:150,cd:450,perk:"雙修每次壽元上限+2歲"},
+  {id:"pt_12",name:"幽冥魅姬",title:"九幽魔宮之主",r:5,cost:3800000,gift:"元嬰紫府神丹",eff:"lifesteal",b:0.008,inc:0.001,dualB:0.58,dur:150,cd:450,perk:"雙修期間鎮妖塔掉落+15%"},
+  {id:"pt_13",name:"羲和神女",title:"太陽神殿聖使",r:6,cost:22000000,gift:"太陽真火蓮",eff:"armorBreak",b:0.015,inc:0.002,dualB:0.62,dur:165,cd:480,perk:"雙修期間破甲+10%"},
+  {id:"pt_14",name:"望舒仙子",title:"太陰星宮之主",r:6,cost:22000000,gift:"太陰月華草",eff:"regen",b:0.006,inc:0.0008,dualB:0.62,dur:165,cd:480,perk:"離線掛機修為收益+10%"},
+  {id:"pt_15",name:"塗山雅雅",title:"青丘狐族女皇",r:7,cost:160000000,gift:"悟道菩提子",eff:"bondBonus",b:0.02,inc:0.003,dualB:0.70,dur:180,cd:510,perk:"所有道侶光環額外+5%"},
+  {id:"pt_16",name:"碧霄仙子",title:"三霄仙島傳人",r:7,cost:180000000,gift:"化神歸一仙丹",eff:"reflect",b:0.02,inc:0.0025,dualB:0.68,dur:165,cd:510,perk:"雙修期間法寶戰力+10%"},
+  {id:"pt_17",name:"九天玄女",title:"上古戰神仙尊",r:8,cost:1200000000,gift:"混沌不死仙蓮",eff:"allStat",b:0.015,inc:0.002,dualB:0.75,dur:180,cd:540,perk:"雙修期間總戰力+12%"},
+  {id:"pt_18",name:"嫦娥仙子",title:"廣寒仙宮之主",r:9,cost:9500000000,gift:"九轉不老還魂丹",eff:"qiBonus",b:0.025,inc:0.0035,dualB:0.80,dur:180,cd:540,perk:"飛升真仙後吐納額外+10%"}
+];
+// === 8. 獨立資料庫：十八大宗門庫 (完整18派) ===
+DB.sects = [
+  {id:"sect_01",name:"青城劍派",r:0,pop:320,eff:"crit",val:0.05,cdmg:0.15,desc:"暴擊+5%・暴傷+15%"},
+  {id:"sect_02",name:"武當觀",r:0,pop:350,eff:"qiBonus",val:0.12,ref:0.08,desc:"吐納+12%・反傷+8%"},
+  {id:"sect_03",name:"少林寺",r:0,pop:420,eff:"reflect",val:0.12,pow:0.05,desc:"反傷+12%・全戰力+5%"},
+  {id:"sect_04",name:"藥王谷",r:0,pop:260,eff:"alchemyBonus",val:0.08,herb:0.15,desc:"煉丹+8%・採草+15%"},
+  {id:"sect_05",name:"聚寶山莊",r:0,pop:300,eff:"stoneBonus",val:0.12,mine:0.15,desc:"靈石+12%・礦脈+15%"},
+  {id:"sect_06",name:"黃楓谷",r:0,pop:340,eff:"qiBonus",val:0.10,herb:0.12,desc:"吐納+10%・採草+12%"},
+  {id:"sect_07",name:"峨眉派",r:1,pop:290,eff:"regen",val:0.025,qi:0.10,desc:"回血+2.5%・吐納+10%"},
+  {id:"sect_08",name:"蜀中唐門",r:1,pop:270,eff:"crit",val:0.06,ab:0.08,desc:"暴擊+6%・破甲+8%"},
+  {id:"sect_09",name:"逍遙派",r:1,pop:210,eff:"dodge",val:0.05,off:0.15,desc:"閃避+5%・離線+15%"},
+  {id:"sect_10",name:"龍虎山正一觀",r:1,pop:330,eff:"reflect",val:0.10,bt:0.025,desc:"反傷+10%・突破+2.5%"},
+  {id:"sect_11",name:"合歡宗",r:2,pop:280,eff:"dualBonus",val:0.20,bond:0.10,desc:"雙修+20%・光環+10%"},
+  {id:"sect_12",name:"血煞門",r:2,pop:260,eff:"lifesteal",val:0.05,ab:0.10,pow:0.08,desc:"吸血+5%・破甲+10%・戰力+8%"},
+  {id:"sect_13",name:"星宿派",r:2,pop:250,eff:"alchemyBonus",val:0.06,ref:0.12,desc:"煉丹+6%・反傷+12%"},
+  {id:"sect_14",name:"鬼谷門",r:3,pop:190,eff:"homeBonus",val:0.15,tax:0.15,desc:"洞府+15%・稅收+15%"},
+  {id:"sect_15",name:"天機閣",r:3,pop:220,eff:"btBonus",val:0.04,off:0.18,desc:"突破+4%・離線+18%"},
+  {id:"sect_16",name:"終南山全真教",r:4,pop:380,eff:"allStat",val:0.10,qi:0.15,desc:"全戰力+10%・吐納+15%"},
+  {id:"sect_17",name:"蓬萊閣",r:5,pop:240,eff:"ageBonus",val:0.25,qi:0.15,desc:"壽元+25%・吐納+15%"},
+  {id:"sect_18",name:"崑崙派",r:6,pop:450,eff:"allStat",val:0.14,qi:0.18,desc:"全戰力+14%・吐納+18%"}
+];
+// === 9. 獨立資料庫：11階宗門職位庫 (晉升扣貢獻+守關考核) ===
+DB.sectRanks = [
+  {id:"rank_01",name:"記名弟子",r:0,cost:0,guard:0,sal:15,aura:1.0,dailyMax:3,tax:1.0,armyMult:1.0},
+  {id:"rank_02",name:"外門弟子",r:0,cost:100,guard:55,sal:35,aura:1.05,dailyMax:4,tax:1.1,armyMult:1.2},
+  {id:"rank_03",name:"內門弟子",r:1,cost:400,guard:260,sal:150,aura:1.12,dailyMax:5,tax:1.25,armyMult:1.45},
+  {id:"rank_04",name:"內門執事",r:1,cost:1000,guard:580,sal:400,aura:1.18,dailyMax:6,tax:1.4,armyMult:1.7},
+  {id:"rank_05",name:"核心弟子",r:2,cost:2600,guard:2200,sal:1200,aura:1.25,dailyMax:6,tax:1.55,armyMult:2.0},
+  {id:"rank_06",name:"真傳弟子",r:3,cost:9500,guard:18000,sal:5500,aura:1.35,dailyMax:7,tax:1.75,armyMult:2.4},
+  {id:"rank_07",name:"一峰首座",r:4,cost:35000,guard:145000,sal:35000,aura:1.48,dailyMax:8,tax:2.0,armyMult:2.9},
+  {id:"rank_08",name:"護法長老",r:5,cost:120000,guard:1200000,sal:220000,aura:1.62,dailyMax:9,tax:2.3,armyMult:3.5},
+  {id:"rank_09",name:"太上長老",r:5,cost:280000,guard:2800000,sal:950000,aura:1.75,dailyMax:10,tax:2.6,armyMult:4.2},
+  {id:"rank_10",name:"代理掌門",r:6,cost:650000,guard:10000000,sal:3200000,aura:1.88,dailyMax:11,tax:3.0,armyMult:5.0},
+  {id:"rank_11",name:"一派掌門",r:7,cost:1600000,guard:85000000,sal:15000000,aura:2.0,dailyMax:12,tax:3.5,armyMult:6.0}
+];
+// === 10. 獨立資料庫：20種每日限額差事與動態人數淘汰大比 ===
+DB.sectTasks = [
+  {id:"task_01",name:"山門挑水劈柴",rk:0,lim:2,c:35,s:45},{id:"task_02",name:"藥園除草澆水",rk:0,lim:2,c:20,s:90},
+  {id:"task_03",name:"演武場擦拭兵器",rk:1,lim:2,c:55,s:80},{id:"task_04",name:"下山採買糧蔬日用",rk:1,lim:2,c:35,s:160},
+  {id:"task_05",name:"丹房看火控溫",rk:2,lim:2,c:180,s:800},{id:"task_06",name:"山門日常輪值巡檢",rk:2,lim:2,c:145,s:1200},
+  {id:"task_07",name:"稽核外門月度帳冊",rk:3,lim:2,c:240,s:1800},{id:"task_08",name:"礦山採集煉器原石",rk:4,lim:2,c:600,s:7500},
+  {id:"task_09",name:"坊市門派丹鋪查帳",rk:4,lim:2,c:400,s:12000},{id:"task_10",name:"傳功閣修補校對典籍",rk:5,lim:2,c:2400,s:60000},
+  {id:"task_11",name:"演武堂指點外門劍術",rk:5,lim:2,c:1600,s:105000},{id:"task_12",name:"演武堂開壇講解心法",rk:6,lim:1,c:8500,s:550000},
+  {id:"task_13",name:"擔任內門小比主考官",rk:6,lim:1,c:5500,s:880000},{id:"task_14",name:"出使友派商議坊市劃界",rk:7,lim:1,c:28000,s:4200000},
+  {id:"task_15",name:"巡視轄下城池防務稅收",rk:7,lim:1,c:19000,s:7000000},{id:"task_16",name:"坐鎮藏經閣推演鎮派心法",rk:8,lim:1,c:45000,s:12000000},
+  {id:"task_17",name:"暫代掌門批閱各峰奏摺",rk:9,lim:1,c:95000,s:45000000},{id:"task_18",name:"主持十年一度開山收徒大典",rk:10,lim:1,c:180000,s:280000000},
+  {id:"task_19",name:"頒布門派仙城稅收賞罰令",rk:10,lim:1,c:150000,s:420000000},{id:"task_20",name:"召集天下正邪群雄論道大會",rk:10,lim:1,c:450000,s:2200000000}
+];
+DB.tourneys = [
+  {id:"t_01",name:"初階·外門演武小比",rk:1,cd:14400,pow:600,c:600,s:4500,pill:"pill_01",aura:0.05},
+  {id:"t_02",name:"中階·內門論道大比",rk:5,cd:43200,pow:35000,c:6500,s:280000,pill:"pill_02",aura:0.12},
+  {id:"t_03",name:"高階·掌門傳承大比",rk:9,cd:86400,pow:35000000,c:150000,s:450000000,pill:"pill_03",aura:0.25}
+];
